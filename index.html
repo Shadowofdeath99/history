@@ -1,500 +1,1073 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>هيفن تذاكر علوم 🔬 Français - 200 سؤال</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
-<style>
-:root{--purple:#a855f7;--ink:#2d1b4e;}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Cairo',system-ui,sans-serif;background:linear-gradient(135deg,#fdf2ff,#e0f2fe 45%,#fefce8);background-size:400% 400%;animation:bgmove 20s ease infinite;color:var(--ink);min-height:100vh;padding:12px 12px 60px;overflow-x:hidden;}
-@keyframes bgmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-header{max-width:900px;margin:0 auto 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border-radius:22px;padding:12px 18px;box-shadow:0 8px 26px rgba(168,85,247,.18);border:2px solid #fff;}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
-.logo .spin{display:inline-block;animation:spin 6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.stars{background:linear-gradient(135deg,#fbbf24,#fb923c);color:#fff;font-weight:900;padding:7px 16px;border-radius:50px;box-shadow:0 4px 14px rgba(251,146,60,.5);font-size:15px;animation:pulseStar 2s ease-in-out infinite;white-space:nowrap;}
-@keyframes pulseStar{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.wrap{max-width:900px;margin:0 auto}
-.page{animation:fadeUp .45s ease both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero{background:linear-gradient(135deg,#ff9ec4,#a855f7 60%,#38bdf8);border-radius:26px;padding:26px 20px;text-align:center;color:#fff;box-shadow:0 12px 34px rgba(168,85,247,.35);margin-bottom:18px;position:relative;overflow:hidden;}
-.hero h1{font-size:26px;font-weight:900;margin-bottom:6px;text-shadow:0 2px 8px rgba(0,0,0,.2)}
-.hero p{font-size:15px;opacity:.95;line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.tile{background:#fff;border-radius:22px;padding:20px 14px;text-align:center;cursor:pointer;border:3px solid transparent;transition:.25s;box-shadow:0 8px 22px rgba(168,85,247,.13);position:relative;overflow:hidden;}
-.tile:hover,.tile:active{transform:translateY(-6px) scale(1.03);box-shadow:0 14px 30px rgba(168,85,247,.28)}
-.tile .big{font-size:42px;display:block;margin-bottom:8px;}
-.tile .ar{font-weight:900;font-size:16px;line-height:1.3}
-.tile .fr{font-size:11.5px;color:#8b7aa8;font-weight:700;direction:ltr;margin-top:4px;line-height:1.3}
-.tile .ok{position:absolute;top:8px;left:8px;font-size:16px}
-.tile.done{border-color:#4ade80;background:linear-gradient(160deg,#fff,#f0fdf4)}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.back{background:#fff;border:none;font-family:inherit;font-weight:800;font-size:15px;color:var(--ink);padding:10px 18px;border-radius:50px;cursor:pointer;box-shadow:0 5px 16px rgba(0,0,0,.09);transition:.2s;}
-.back:hover{transform:translateX(4px);background:#fdf4ff}
-.topic-title{border-radius:24px;padding:20px;color:#fff;text-align:center;margin-bottom:18px;box-shadow:0 12px 30px rgba(0,0,0,.18);}
-.topic-title h2{font-size:22px;font-weight:900;line-height:1.4}
-.topic-title .fr{font-size:15px;opacity:.96;direction:ltr;font-weight:800;margin-top:4px}
-.scene{font-size:64px;display:block;margin-bottom:6px;}
-.intro{background:#fff;border-radius:20px;padding:16px 18px;margin-bottom:16px;box-shadow:0 6px 20px rgba(168,85,247,.1);border-right:6px solid var(--purple);}
-.frline{direction:ltr;text-align:left;font-weight:800;font-size:15.5px;color:#6d28d9;line-height:1.6}
-.arline{font-size:14.5px;color:#4b5563;line-height:1.9;margin-top:5px;padding-right:11px;border-right:3px solid #e9d5ff;font-weight:600;}
-.quizbox{background:#fff;border-radius:24px;padding:18px;margin-top:20px;box-shadow:0 10px 28px rgba(168,85,247,.14)}
-.quizbox h3{font-size:19px;font-weight:900;margin-bottom:16px;text-align:center;color:var(--purple)}
-.q{margin-bottom:22px;padding-bottom:18px;border-bottom:2px dashed #f0e6ff;position:relative}
-.q:last-child{border:none;}
-.qbadge{display:inline-block;background:#f3e8ff;color:#7e22ce;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;margin-bottom:8px;border:1px solid #d8b4fe;}
-.qfr{direction:ltr;text-align:left;font-weight:800;font-size:15.5px;color:var(--ink);line-height:1.55}
-.qar{font-size:14px;color:#7c6b96;font-weight:700;margin:4px 0 12px;line-height:1.7}
-.opts{display:grid;gap:8px}
-.opt{background:#faf7ff;border:2px solid #efe6ff;border-radius:14px;padding:10px 14px;font-family:inherit;cursor:pointer;transition:.18s;text-align:left;}
-.opt:hover:not(:disabled){background:#f3e8ff;border-color:#d8b4fe;transform:translateX(-4px)}
-.opt:disabled{cursor:default;opacity:.9}
-.opt .ofr{display:block;direction:ltr;font-weight:800;font-size:14.5px;color:var(--ink)}
-.opt .oar{display:block;font-size:12.8px;color:#8b7aa8;font-weight:700;margin-top:2px;text-align:right}
-.opt.right{background:#dcfce7;border-color:#4ade80;}
-.opt.right .ofr{color:#166534}.opt.right .oar{color:#15803d}
-.opt.wrong{background:#fee2e2;border-color:#f87171;}
-.opt.wrong .ofr{color:#991b1b}.opt.wrong .oar{color:#b91c1c}
-.input-group{display:flex;gap:8px;margin-top:10px}
-.text-input{flex:1;padding:12px 16px;border:2px solid #e9d5ff;border-radius:12px;font-family:inherit;font-size:15px;outline:none;transition:.2s;background:#faf7ff;direction:ltr;}
-.text-input:focus{border-color:#a855f7;background:#fff}
-.submit-btn{background:#a855f7;color:#fff;border:none;border-radius:12px;padding:0 20px;font-family:inherit;font-weight:800;cursor:pointer;transition:.2s;}
-.submit-btn:hover{background:#9333ea;transform:scale(1.03)}
-.text-input.right{border-color:#4ade80;background:#dcfce7;color:#166534}
-.text-input.wrong{border-color:#f87171;background:#fee2e2;color:#991b1b}
-.why{margin-top:11px;background:#e0f2fe;border-radius:12px;padding:11px 13px;font-weight:700;color:#075985;line-height:1.8;animation:fadeUp .35s;font-size:13.5px;}
-.why .wfr{direction:ltr;text-align:left;font-weight:800;display:block;margin-top:5px;margin-bottom:2px}
-.why.success{background:#dcfce7;color:#166534;border:1px solid #4ade80}
-.why.error{background:#fee2e2;color:#991b1b;border:1px solid #f87171}
-.why.warning{background:#fef9c3;color:#854d0e;border:1px solid #fde047}
-.confetti{position:fixed;top:-50px;z-index:999;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(600deg);opacity:0}}
-footer{text-align:center;margin-top:28px;font-size:13px;color:#a78bca;font-weight:700}
-@media(max-width:400px){.hero h1{font-size:21px}.tile .big{font-size:34px}.frline{font-size:15px}.submit-btn{padding:0 12px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية التاريخ — الفصل الثاني (ثالثة ثانوي)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --bg-soft: #131822;
+      --card: #171d29;
+      --card-hover: #1e2636;
+      --border: rgba(212, 175, 55, 0.22);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-bright: #f2d06b;
+      --text: #eef1f6;
+      --muted: #9aa5b8;
+      --success: #2ecc71;
+      --danger: #e74c3c;
+      --warn: #f39c12;
+      --shadow: 0 14px 36px rgba(0,0,0,0.45);
+      --radius: 18px;
+    }
+    [data-theme="light"] {
+      --bg: #f6f2e9;
+      --bg-soft: #ede6d6;
+      --card: #fffdf8;
+      --card-hover: #f9f5eb;
+      --border: rgba(146, 114, 34, 0.24);
+      --gold: #9a7418;
+      --gold-soft: rgba(154, 116, 24, 0.12);
+      --gold-bright: #7a5a0e;
+      --text: #1f242c;
+      --muted: #5c6573;
+      --success: #1f8b4c;
+      --danger: #c0392b;
+      --warn: #c77806;
+      --shadow: 0 10px 28px rgba(45, 36, 18, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.75;
+      transition: background 0.3s, color 0.3s;
+    }
+    h1, h2, h3, .serif { font-family: 'Amiri', serif; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 18px 16px 60px; }
+
+    /* Header */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 20px; border-radius: var(--radius);
+      background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #8c6a10);
+      display: grid; place-items: center; font-size: 24px; color: #0c0f14; font-weight: 800;
+    }
+    .brand h1 { font-size: 1.55rem; color: var(--gold-bright); line-height: 1.2; }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill-btn {
+      background: var(--bg-soft); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-family: inherit;
+      font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+      transition: 0.2s;
+    }
+    .pill-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .pill-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-bright); }
+
+    /* Stats bar */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); }
+    .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--gold-bright); }
+    .progress-wrap { height: 8px; background: var(--bg-soft); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); width: 0%; transition: width 0.35s; }
+
+    /* Music Bar */
+    .music-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 16px; margin-bottom: 18px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .music-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    select, input[type="range"], input[type="text"], input[type="password"] {
+      background: var(--bg-soft); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 12px; font-family: inherit; font-size: 0.88rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+    }
+    .tab-btn {
+      flex: 1; min-width: 150px; padding: 13px 16px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      font-family: inherit; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-soft), transparent);
+      border-color: var(--gold); color: var(--gold-bright);
+      box-shadow: 0 0 0 1px var(--gold) inset;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Lessons */
+    .lesson-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .lesson-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .lesson-head h2 { font-size: 1.35rem; color: var(--gold-bright); }
+    .badge {
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: var(--gold-soft); color: var(--gold-bright); border: 1px solid var(--border);
+    }
+    .lesson-points { list-style: none; display: grid; gap: 10px; margin: 12px 0 16px; }
+    .lesson-points li {
+      background: var(--bg-soft); padding: 12px 14px; border-radius: 12px;
+      border-right: 3px solid var(--gold); font-size: 0.95rem;
+    }
+    .exam-keys {
+      background: var(--gold-soft); border: 1px dashed var(--gold); border-radius: 12px;
+      padding: 12px 16px; margin-bottom: 14px;
+    }
+    .exam-keys h4 { color: var(--gold-bright); margin-bottom: 6px; font-size: 0.95rem; }
+    .exam-keys ul { padding-right: 18px; font-size: 0.9rem; }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .quiz-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 16px;
+    }
+    .q-text { font-size: 1.2rem; font-weight: 700; margin-bottom: 18px; line-height: 1.7; }
+    .options { display: grid; gap: 10px; margin-bottom: 18px; }
+    .opt-btn {
+      text-align: right; padding: 14px 16px; border-radius: 14px;
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--text);
+      font-family: inherit; font-size: 0.98rem; font-weight: 600; cursor: pointer;
+      transition: 0.2s; display: flex; align-items: center; gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--card-hover); }
+    .opt-btn.correct { background: rgba(46, 204, 113, 0.16); border-color: var(--success); color: var(--success); }
+    .opt-btn.wrong { background: rgba(231, 76, 60, 0.16); border-color: var(--danger); color: var(--danger); }
+    .feedback-box {
+      padding: 14px 16px; border-radius: 14px; margin-bottom: 16px; display: none;
+      background: var(--bg-soft); border: 1px solid var(--border);
+    }
+    .feedback-box.show { display: block; }
+    .cheer { font-weight: 800; color: var(--gold-bright); margin-bottom: 6px; font-size: 1.02rem; }
+    .quiz-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .btn {
+      padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text); font-family: inherit;
+      font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), #a67c15); color: #0c0f14; border: none; }
+    .btn-primary:hover { filter: brightness(1.08); color: #0c0f14; }
+    .btn-success { background: rgba(46, 204, 113, 0.18); border-color: var(--success); color: var(--success); }
+    .btn-danger { background: rgba(231, 76, 60, 0.16); border-color: var(--danger); color: var(--danger); }
+
+    .q-map {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px; margin-top: 18px; max-height: 190px; overflow-y: auto; padding: 8px;
+      background: var(--bg-soft); border-radius: 12px; border: 1px solid var(--border);
+    }
+    .q-dot {
+      height: 32px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 0.78rem; font-weight: 700;
+      cursor: pointer;
+    }
+    .q-dot.current { border-color: var(--gold); color: var(--gold-bright); box-shadow: 0 0 0 1px var(--gold); }
+    .q-dot.ok { background: rgba(46,204,113,0.22); color: var(--success); border-color: var(--success); }
+    .q-dot.bad { background: rgba(231,76,60,0.22); color: var(--danger); border-color: var(--danger); }
+    .q-dot.skip { background: rgba(243,156,18,0.22); color: var(--warn); border-color: var(--warn); }
+
+    /* Vault */
+    .vault-item {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--gold); border-radius: 20px;
+      max-width: 960px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .modal-sm { max-width: 440px; }
+    .form-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Teacher Table */
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: var(--bg-soft); color: var(--gold-bright); }
+    .table-wrap { overflow-x: auto; }
+
+    footer {
+      text-align: center; margin-top: 36px; padding-top: 18px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 20px; background: var(--card);
+      border: 1px solid var(--gold); color: var(--gold-bright); padding: 12px 18px;
+      border-radius: 12px; box-shadow: var(--shadow); display: none; z-index: 2000; font-weight: 700;
+    }
+    .toast.show { display: block; }
+  </style>
 </head>
 <body>
-
-<header>
-  <div class="logo"><span class="spin">🔬</span> مذاكرة <span style="color:#a855f7">هيفن</span></div>
-  <div class="stars" id="starBox">⭐ 0</div>
-</header>
-
-<div class="wrap" id="app"></div>
-<footer>صنع بحب 💖 — Sciences 4ème année · 200 Questions</footer>
-
-<script>
-const TOPICS = [
-{
-  id:'ch1', icon:'🌳', ar:'الطبيعة من حولنا', fr:"Chapitre 1 : La nature qui nous entoure", color:'linear-gradient(135deg,#4ade80,#22c55e)', scene:'🌳',
-  introFr:"La nature comprend des êtres vivants et des éléments non vivants.", introAr:"الطبيعة تضم كائنات حية وعناصر غير حية.",
-  quiz:[
-    {label:"مصطلح علمي", type:"input", qFr:"Le milieu de vie des êtres vivants s'appelle...", qAr:"بيئة حياة الكائنات الحية تسمى...", answer:["écosystème","ecosysteme"], whyFr:"C'est l'écosystème.", whyAr:"هذا هو النظام البيئي."},
-    {label:"اختيار", type:"mcq", qFr:"Quel élément est non vivant ?", qAr:"أي عنصر غير حي؟", o:[{fr:"Le chat", ar:"القط"},{fr:"L'eau", ar:"الماء"},{fr:"L'arbre", ar:"الشجرة"}], a:1, whyFr:"L'eau est non vivante.", whyAr:"الماء غير حي."},
-    {label:"علل", type:"input", qFr:"Pourquoi l'ours polaire a une fourrure épaisse ? (Mot clé)", qAr:"لماذا يمتلك الدب القطبي فرواً سميكاً؟ (الكلمة المفتاحية)", answer:["froid","résister au froid","resister au froid"], whyFr:"Pour résister au froid.", whyAr:"ليقاوم البرد."},
-    {label:"صحح", type:"input", qFr:"Corrige : La pierre est un être vivant.", qAr:"صحح: الحجر كائن حي. (اكتبي الكلمة الصح)", answer:["non vivant","non-vivant","nonvivant"], whyFr:"La pierre est non vivante.", whyAr:"الحجر غير حي."},
-    {label:"أكمل", type:"input", qFr:"Le lion est un ... qui chasse la gazelle.", qAr:"الأسد هو ... الذي يصطاد الغزال.", answer:["prédateur","predateur"], whyFr:"Le lion est un prédateur.", whyAr:"الأسد مفترس."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si on enlève l'eau d'une plante ? (Mot clé)", qAr:"ماذا يحدث إذا أزلنا الماء من النبات؟ (الكلمة المفتاحية)", answer:["meurt","elle meurt","mort"], whyFr:"La plante meurt.", whyAr:"النبات يموت."},
-    {label:"مقارنة", type:"input", qFr:"Quelle est la différence entre vivant et non-vivant ? (Mot clé)", qAr:"ما الفرق بين الحي وغير الحي؟ (الكلمة المفتاحية)", answer:["naît et grandit","nait et grandit","grandit"], whyFr:"Le vivant naît et grandit.", whyAr:"الحي يولد وينمو."},
-    {label:"اختيار", type:"mcq", qFr:"Lequel est un herbivore ?", qAr:"أيها عاشب؟", o:[{fr:"Le lion", ar:"الأسد"},{fr:"La vache", ar:"البقرة"},{fr:"Le requin", ar:"القرش"}], a:1, whyFr:"La vache mange de l'herbe.", whyAr:"البقرة تأكل العشب."},
-    {label:"علل", type:"input", qFr:"Pourquoi le poisson a des branchies ? (Mot clé)", qAr:"لماذا يمتلك السمك خياشيم؟ (الكلمة المفتاحية)", answer:["respirer","respirer sous l'eau","respirer dans l'eau"], whyFr:"Pour respirer sous l'eau.", whyAr:"ليتنفس تحت الماء."},
-    {label:"مصطلح علمي", type:"input", qFr:"Le changement de couleur du caméléon s'appelle...", qAr:"تغير لون الحرباء يسمى...", answer:["camouflage"], whyFr:"C'est le camouflage.", whyAr:"هذا هو التمويه."},
-    {label:"أكمل", type:"input", qFr:"Les animaux qui mangent de la viande sont des ...", qAr:"الحيوانات التي تأكل اللحوم هي ...", answer:["carnivores"], whyFr:"Ce sont des carnivores.", whyAr:"هذه هي اللاحمة."},
-    {label:"صحح", type:"input", qFr:"Corrige : Le soleil est un être vivant.", qAr:"صحح: الشمس كائن حي. (اكتبي الكلمة الصح)", answer:["non vivant","non-vivant","nonvivant"], whyFr:"Le soleil est non vivant.", whyAr:"الشمس غير حية."},
-    {label:"اختيار", type:"mcq", qFr:"Où vit le poisson ?", qAr:"أين يعيش السمك؟", o:[{fr:"Dans l'eau", ar:"في الماء"},{fr:"Dans le désert", ar:"في الصحراء"},{fr:"Dans les arbres", ar:"في الأشجار"}], a:0, whyFr:"Dans l'eau.", whyAr:"في الماء."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si la lumière disparaît pour une plante ? (Mot clé)", qAr:"ماذا يحدث إذا اختفى الضوء عن النبات؟ (الكلمة المفتاحية)", answer:["ne fait plus la photosynthèse","pas de photosynthèse","meurt"], whyFr:"Elle ne fait plus la photosynthèse.", whyAr:"لم يعد يقوم بالبناء الضوئي."},
-    {label:"علل", type:"input", qFr:"Pourquoi le cactus a des épines ? (Mot clé)", qAr:"لماذا يمتلك الصبار أشواكاً؟ (الكلمة المفتاحية)", answer:["garder son eau","garder l'eau","eau"], whyFr:"Pour garder son eau.", whyAr:"ليحافظ على مائه."},
-    {label:"مقارنة", type:"input", qFr:"Qui chasse et qui est chassé ? (Prédateur ou Proie)", qAr:"من يصطاد ومن يُصاد؟ (اكتبي prédateur أو proie)", answer:["prédateur","predateur"], whyFr:"Le prédateur chasse la proie.", whyAr:"المفترس يصطاد الفريسة."},
-    {label:"أكمل", type:"input", qFr:"La gazelle est une ... pour le lion.", qAr:"الغزال هو ... للأسد.", answer:["proie"], whyFr:"C'est une proie.", whyAr:"الغزال فريسة."},
-    {label:"اختيار", type:"mcq", qFr:"Quel est le rôle de l'eau dans la nature ?", qAr:"ما دور الماء في الطبيعة؟", o:[{fr:"Elle aide les plantes", ar:"يساعد النباتات"},{fr:"Elle fait du bruit", ar:"يحدث ضوضاء"},{fr:"Elle vole", ar:"يطير"}], a:0, whyFr:"L'eau est vitale.", whyAr:"الماء ضروري."},
-    {label:"علل", type:"input", qFr:"Pourquoi le canard a des pattes palmées ? (Mot clé)", qAr:"لماذا يمتلك البط أقداماً مكفوفة؟ (الكلمة المفتاحية)", answer:["nager"], whyFr:"Pour nager.", whyAr:"ليعوم."},
-    {label:"صحح", type:"input", qFr:"Corrige : Les plantes sont non vivantes.", qAr:"صحح: النباتات غير حية.", answer:["vivantes","sont vivantes","êtres vivants"], whyFr:"Les plantes sont vivantes.", whyAr:"النباتات كائنات حية."},
-    {label:"مصطلح علمي", type:"input", qFr:"L'animal qui mange des plantes est un ...", qAr:"الحيوان الذي يأكل النباتات هو ...", answer:["herbivore"], whyFr:"C'est un herbivore.", whyAr:"هذا عاشب."},
-    {label:"اختيار", type:"mcq", qFr:"Lequel n'est pas un être vivant ?", qAr:"أيها ليس كائناً حياً؟", o:[{fr:"La fleur", ar:"الزهرة"},{fr:"Le rocher", ar:"الصخرة"},{fr:"Le chien", ar:"الكلب"}], a:1, whyFr:"Le rocher est non vivant.", whyAr:"الصخرة غير حية."},
-    {label:"أكمل", type:"input", qFr:"Les animaux et les plantes sont des êtres ...", qAr:"الحيوانات والنباتات كائنات ...", answer:["vivants"], whyFr:"Ce sont des êtres vivants.", whyAr:"هذه كائنات حية."},
-    {label:"علل", type:"input", qFr:"Pourquoi la girafe a un long cou ? (Mot clé)", qAr:"لماذا تمتلك الزرافة رقبة طويلة؟ (الكلمة المفتاحية)", answer:["manger les feuilles","manger","feuilles"], whyFr:"Pour manger les feuilles.", whyAr:"لتأكل الأوراق."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si on tue tous les prédateurs ? (Mot clé)", qAr:"ماذا يحدث لو قتلنا كل المفترسات؟ (الكلمة المفتاحية)", answer:["trop de proies","proies augmentent","déséquilibre"], whyFr:"Les proies augmentent trop.", whyAr:"الفرائس تزيد جداً."},
-    {label:"مقارنة", type:"input", qFr:"Qui mange l'herbe ? (herbivore ou carnivore)", qAr:"من يأكل العشب؟ (اكتبي herbivore أو carnivore)", answer:["herbivore"], whyFr:"L'herbivore mange l'herbe.", whyAr:"العاشب يأكل العشب."},
-    {label:"اختيار", type:"mcq", qFr:"Lequel est un carnivore ?", qAr:"أيها لاحم؟", o:[{fr:"Le lapin", ar:"الأرنب"},{fr:"Le tigre", ar:"النمر"},{fr:"Le cheval", ar:"الحصان"}], a:1, whyFr:"Le tigre mange la viande.", whyAr:"النمر يأكل اللحوم."},
-    {label:"صحح", type:"input", qFr:"Corrige : L'eau est un être vivant.", qAr:"صحح: الماء كائن حي.", answer:["non vivant","non-vivant","nonvivant"], whyFr:"L'eau est non vivante.", whyAr:"الماء غير حي."},
-    {label:"أكمل", type:"input", qFr:"L'... est un élément non vivant.", qAr:"الـ ... عنصر غير حي.", answer:["air","eau","sol","rocher"], whyFr:"L'air, l'eau, le sol sont non vivants.", whyAr:"الهواء والماء والتربة غير حية."},
-    {label:"مصطلح علمي", type:"input", qFr:"Le lion est un ...", qAr:"الأسد هو ...", answer:["prédateur","predateur"], whyFr:"C'est un prédateur.", whyAr:"هذا مفترس."},
-    {label:"علل", type:"input", qFr:"Pourquoi les animaux ont besoin de manger ? (Mot clé)", qAr:"لماذا تحتاج الحيوانات للأكل؟ (الكلمة المفتاحية)", answer:["énergie","energie","grandir","vivre"], whyFr:"Pour avoir de l'énergie.", whyAr:"للحصول على الطاقة."},
-    {label:"اختيار", type:"mcq", qFr:"Qu'est-ce qui n'est pas un élément de la nature ?", qAr:"ما ليس عنصراً من الطبيعة؟", o:[{fr:"Les arbres", ar:"الأشجار"},{fr:"Les voitures", ar:"السيارات"},{fr:"Les animaux", ar:"الحيوانات"}], a:1, whyFr:"Les voitures sont artificielles.", whyAr:"السيارات صناعية."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si un animal n'a pas d'eau ? (Mot clé)", qAr:"ماذا يحدث لو لم يشرب الحيوان ماء؟ (الكلمة المفتاحية)", answer:["meurt","il meurt","mort"], whyFr:"Il meurt.", whyAr:"يموت."},
-    {label:"صحح", type:"input", qFr:"Corrige : L'herbe est un carnivore.", qAr:"صحح: العشب لاحم.", answer:["herbivore","producteur"], whyFr:"L'herbe est un producteur.", whyAr:"العشب منتج."},
-    {label:"أكمل", type:"input", qFr:"Le ... est le milieu de vie.", qAr:"الـ ... هو بيئة الحياة.", answer:["milieu","écosystème","ecosysteme"], whyFr:"C'est le milieu de vie.", whyAr:"هذه بيئة الحياة."},
-    {label:"اختيار", type:"mcq", qFr:"Comment appelle-t-on un animal qui mange d'autres animaux ?", qAr:"ماذا نسمي حيواناً يأكل حيوانات أخرى؟", o:[{fr:"Un prédateur", ar:"مفترس"},{fr:"Une proie", ar:"فريسة"},{fr:"Une plante", ar:"نبات"}], a:0, whyFr:"C'est un prédateur.", whyAr:"هذا مفترس."},
-    {label:"علل", type:"input", qFr:"Pourquoi le poisson ne peut pas vivre sur terre ? (Mot clé)", qAr:"لماذا لا يستطيع السمك العيش على الأرض؟ (الكلمة المفتاحية)", answer:["branchies","respirer"], whyFr:"Il respire avec des branchies.", whyAr:"يتنفس بالخياشيم."},
-    {label:"مصطلح علمي", type:"input", qFr:"L'animal chassé est appelé...", qAr:"الحيوان الذي يُصاد يسمى...", answer:["proie"], whyFr:"C'est la proie.", whyAr:"هذه هي الفريسة."},
-    {label:"مقارنة", type:"input", qFr:"Qui produit sa propre nourriture ? (Plante ou Animal)", qAr:"من يصنع غذاءه بنفسه؟ (اكتبي Plante أو Animal)", answer:["plante"], whyFr:"La plante produit sa nourriture.", whyAr:"النبات يصنع غذاءه."},
-    {label:"اختيار", type:"mcq", qFr:"Quel animal vit dans le désert ?", qAr:"أي حيوان يعيش في الصحراء؟", o:[{fr:"Le chameau", ar:"الجمل"},{fr:"Le pingouin", ar:"البطريق"},{fr:"La baleine", ar:"الحوت"}], a:0, whyFr:"Le chameau vit dans le désert.", whyAr:"الجمل يعيش في الصحراء."},
-    {label:"صحح", type:"input", qFr:"Corrige : Les animaux ne naissent pas.", qAr:"صحح: الحيوانات لا تولد.", answer:["naissent","naissent et grandissent"], whyFr:"Les animaux naissent.", whyAr:"الحيوانات تولد."},
-    {label:"أكمل", type:"input", qFr:"Un animal qui mange des plantes est un ...", qAr:"حيوان يأكل النباتات هو ...", answer:["herbivore"], whyFr:"C'est un herbivore.", whyAr:"هذا عاشب."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si on coupe toutes les plantes ? (Mot clé)", qAr:"ماذا يحدث لو قطعنا كل النباتات؟ (الكلمة المفتاحية)", answer:["pas d'oxygène","oxygène","oxygene","meurent"], whyFr:"Il n'y aura pas d'oxygène.", whyAr:"لن يكون هناك أكسجين."},
-    {label:"علل", type:"input", qFr:"Pourquoi le chameau a une bosse ? (Mot clé)", qAr:"لماذا يمتلك الجمل سناماً؟ (الكلمة المفتاحية)", answer:["réserve d'eau","eau","graisse"], whyFr:"Pour stocker de l'eau/graisse.", whyAr:"لتخزين الماء/الدهون."},
-    {label:"اختيار", type:"mcq", qFr:"Lequel est un être vivant ?", qAr:"أيها كائن حي؟", o:[{fr:"Le sable", ar:"الرمل"},{fr:"La plante", ar:"النبات"},{fr:"L'air", ar:"الهواء"}], a:1, whyFr:"La plante est vivante.", whyAr:"النبات حي."},
-    {label:"صحح", type:"input", qFr:"Corrige : Un arbre est un élément non vivant.", qAr:"صحح: الشجرة عنصر غير حي.", answer:["vivant","être vivant","etre vivant"], whyFr:"Un arbre est vivant.", whyAr:"الشجرة كائن حي."},
-    {label:"أكمل", type:"input", qFr:"La gazelle est une ... pour le lion.", qAr:"الغزال هو ... للأسد.", answer:["proie"], whyFr:"C'est une proie.", whyAr:"هذه فريسة."},
-    {label:"مصطلح علمي", type:"input", qFr:"L'animal qui mange la viande est...", qAr:"الحيوان الذي يأكل اللحوم هو...", answer:["carnivore"], whyFr:"C'est un carnivore.", whyAr:"هذا لاحم."},
-    {label:"اختيار", type:"mcq", qFr:"Qui a besoin de lumière pour vivre ?", qAr:"من يحتاج الضوء للعيش؟", o:[{fr:"Les plantes", ar:"النباتات"},{fr:"Les pierres", ar:"الحجارة"},{fr:"L'eau", ar:"الماء"}], a:0, whyFr:"Les plantes ont besoin de lumière.", whyAr:"النباتات تحتاج الضوء."}
-  ]
-},
-{
-  id:'ch2', icon:'🦋', ar:'كيف تنمو الحشرات؟', fr:"Chapitre 2 : Comment grandissent les insectes ?", color:'linear-gradient(135deg,#fbbf24,#f59e0b)', scene:'🦋',
-  introFr:"Les insectes passent par des métamorphoses.", introAr:"الحشرات تمر بمراحل تحول.",
-  quiz:[
-    {label:"اختيار", type:"mcq", qFr:"Quelle est la 1ère étape de vie d'un papillon ?", qAr:"أول مرحلة في حياة الفراشة؟", o:[{fr:"L'œuf", ar:"البيضة"},{fr:"La chenille", ar:"اليرقة"},{fr:"Le papillon", ar:"الفراشة"}], a:0, whyFr:"Tout commence par un œuf.", whyAr:"كل شيء يبدأ ببيضة."},
-    {label:"مصطلح علمي", type:"input", qFr:"Le changement de peau s'appelle...", qAr:"تغيير الجلد يسمى...", answer:["mue"], whyFr:"C'est la mue.", whyAr:"هذا هو السلخ."},
-    {label:"أكمل", type:"input", qFr:"La chenille est la ... du papillon.", qAr:"اليرقة هي ... الفراشة.", answer:["larve"], whyFr:"La chenille est la larve.", whyAr:"اليرقة هي اليرقة."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il après l'œuf ? (Mot clé)", qAr:"ماذا يحدث بعد البيضة؟ (الكلمة المفتاحية)", answer:["larve","chenille","éclot","eclot"], whyFr:"La larve éclot.", whyAr:"تفقس اليرقة."},
-    {label:"علل", type:"input", qFr:"Pourquoi la sauterelle mue-t-elle ? (Mot clé)", qAr:"لماذا تنسلخ الجرادة؟ (الكلمة المفتاحية)", answer:["grandir"], whyFr:"Pour grandir.", whyAr:"لتنمو."},
-    {label:"مقارنة", type:"input", qFr:"Qui ne vole pas ? (Larve ou Adulte)", qAr:"من لا يطير؟ (اكتبي Larve أو Adulte)", answer:["larve"], whyFr:"La larve ne vole pas.", whyAr:"اليرقة لا تطير."},
-    {label:"صحح", type:"input", qFr:"Corrige : Le papillon pond des larves.", qAr:"صحح: الفراشة تبيض يرقات.", answer:["œufs","oeufs","des œufs","des oeufs"], whyFr:"Le papillon pond des œufs.", whyAr:"الفراشة تبيض."},
-    {label:"اختيار", type:"mcq", qFr:"Quel animal subit une métamorphose ?", qAr:"أي حيوان يمر بتحول؟", o:[{fr:"Le papillon", ar:"الفراشة"},{fr:"Le chat", ar:"القط"},{fr:"Le chien", ar:"الكلب"}], a:0, whyFr:"Le papillon subit une métamorphose.", whyAr:"الفراشة تمر بتحول."},
-    {label:"أكمل", type:"input", qFr:"L'insecte adulte a ... pattes.", qAr:"الحشرة الكاملة لها ... أرجل.", answer:["six","6"], whyFr:"Les insectes ont six pattes.", whyAr:"الحشرات لها ستة أرجل."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il après la nymphose ? (Mot clé)", qAr:"ماذا يحدث بعد العذراء؟ (الكلمة المفتاحية)", answer:["adulte","émerge","emerge"], whyFr:"L'adulte émerge.", whyAr:"تخرج الحشرة الكاملة."},
-    {label:"مصطلح علمي", type:"input", qFr:"Le stade entre larve et adulte s'appelle...", qAr:"المرحلة بين اليرقة والحشرة الكاملة تسمى...", answer:["nymphe"], whyFr:"C'est la nymphe.", whyAr:"هذه هي العذراء."},
-    {label:"علل", type:"input", qFr:"Pourquoi les insectes muent-ils ? (Mot clé)", qAr:"لماذا تنسلخ الحشرات؟ (الكلمة المفتاحية)", answer:["changer de peau","peau","grandir"], whyFr:"Pour changer de peau.", whyAr:"لتغيير جلدها."},
-    {label:"اختيار", type:"mcq", qFr:"Combien de pattes a un insecte ?", qAr:"كم عدد أرجل الحشرة؟", o:[{fr:"6", ar:"6"},{fr:"4", ar:"4"},{fr:"8", ar:"8"}], a:0, whyFr:"Les insectes ont 6 pattes.", whyAr:"الحشرات لها 6 أرجل."},
-    {label:"صحح", type:"input", qFr:"Corrige : L'œuf donne directement un adulte.", qAr:"صحح: البيضة تعطي حشرة كاملة مباشرة.", answer:["larve","une larve"], whyFr:"L'œuf donne une larve.", whyAr:"البيضة تعطي يرقة."},
-    {label:"مقارنة", type:"input", qFr:"Qui pond des œufs ? (Femelle ou Larve)", qAr:"من يبيض؟ (اكتبي Femelle أو Larve)", answer:["femelle","femelle adulte"], whyFr:"La femelle adulte pond.", whyAr:"الأنثى البالغة تبيض."},
-    {label:"أكمل", type:"input", qFr:"Les insectes ont un corps en ... parties.", qAr:"الحشرات لها جسم من ... أجزاء.", answer:["trois","3"], whyFr:"Tête, thorax, abdomen.", whyAr:"رأس، صدر، بطن."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si la larve ne mange pas ? (Mot clé)", qAr:"ماذا يحدث لو لم تأكل اليرقة؟ (الكلمة المفتاحية)", answer:["ne grandit pas","meurt","pas grandir"], whyFr:"Elle ne grandit pas.", whyAr:"لن تنمو."},
-    {label:"علل", type:"input", qFr:"Pourquoi le papillon est important ? (Mot clé)", qAr:"لماذا الفراشة مهمة؟ (الكلمة المفتاحية)", answer:["pollinisation","polliniser"], whyFr:"Il aide à la pollinisation.", whyAr:"تساعد في التلقيح."},
-    {label:"اختيار", type:"mcq", qFr:"Quel est l'ordre correct ?", qAr:"ما الترتيب الصحيح؟", o:[{fr:"Œuf - Larve - Nymphe - Adulte", ar:"بيضة - يرقة - عذراء - بالغة"},{fr:"Larve - Œuf - Adulte - Nymphe", ar:"يرقة - بيضة - بالغة - عذراء"},{fr:"Adulte - Œuf - Larve", ar:"بالغة - بيضة - يرقة"}], a:0, whyFr:"C'est le cycle de vie.", whyAr:"هذه دورة الحياة."},
-    {label:"صحح", type:"input", qFr:"Corrige : La mue est la fin de vie.", qAr:"صحح: السلخ هو نهاية الحياة.", answer:["grandir","permet de grandir","pas la fin"], whyFr:"La mue permet de grandir.", whyAr:"السلخ يسمح بالنمو."},
-    {label:"مصطلح علمي", type:"input", qFr:"La transformation s'appelle...", qAr:"التحول يسمى...", answer:["métamorphose","metamorphose"], whyFr:"C'est la métamorphose.", whyAr:"هذا هو التحول."},
-    {label:"اختيار", type:"mcq", qFr:"La chenille mange beaucoup pour...", qAr:"اليرقة تأكل كثيراً لكي...", o:[{fr:"Grandir", ar:"تنمو"},{fr:"Voler", ar:"تطير"},{fr:"Dormir", ar:"تنام"}], a:0, whyFr:"Pour grandir.", whyAr:"لتنمو."},
-    {label:"أكمل", type:"input", qFr:"Le papillon adulte a des ...", qAr:"الفراشة الكاملة لها ...", answer:["ailes"], whyFr:"Il a des ailes.", whyAr:"لها أجنحة."},
-    {label:"علل", type:"input", qFr:"Pourquoi la larve mange-t-elle beaucoup ? (Mot clé)", qAr:"لماذا تأكل اليرقة كثيراً؟ (الكلمة المفتاحية)", answer:["grandir","devenir adulte"], whyFr:"Pour grandir.", whyAr:"لتنمو."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que devient la chenille ? (Mot clé)", qAr:"ماذا تصبح اليرقة؟ (الكلمة المفتاحية)", answer:["papillon","nymphe","papillon adulte"], whyFr:"Elle devient un papillon.", whyAr:"تصبح فراشة."},
-    {label:"مقارنة", type:"input", qFr:"Qui a des ailes ? (Larve ou Adulte)", qAr:"من لديه أجنحة؟ (Larve أو Adulte)", answer:["adulte","papillon","adulte"], whyFr:"L'adulte a des ailes.", whyAr:"الحشرة الكاملة لها أجنحة."},
-    {label:"صحح", type:"input", qFr:"Corrige : Les insectes ont 4 pattes.", qAr:"صحح: الحشرات لها 4 أرجل.", answer:["six","6","six pattes"], whyFr:"Ils ont six pattes.", whyAr:"لها ستة أرجل."},
-    {label:"اختيار", type:"mcq", qFr:"Où vit la larve du moustique ?", qAr:"أين تعيش يرقة البعوض؟", o:[{fr:"Dans l'eau", ar:"في الماء"},{fr:"Dans l'air", ar:"في الهواء"},{fr:"Sous terre", ar:"تحت الأرض"}], a:0, whyFr:"La larve du moustique vit dans l'eau.", whyAr:"يرقة البعوض تعيش في الماء."},
-    {label:"مصطلح علمي", type:"input", qFr:"Le bébé de l'insecte s'appelle...", qAr:"صغير الحشرة يسمى...", answer:["larve","chenille"], whyFr:"C'est la larve.", whyAr:"هذه هي اليرقة."},
-    {label:"أكمل", type:"input", qFr:"La ... est le stade de repos.", qAr:"الـ ... هي مرحلة الراحة.", answer:["nymphe"], whyFr:"La nymphe est le stade de repos.", whyAr:"العذراء هي مرحلة الراحة."},
-    {label:"علل", type:"input", qFr:"Pourquoi la sauterelle change de peau ? (Mot clé)", qAr:"لماذا تغير الجرادة جلدها؟ (الكلمة المفتاحية)", answer:["grandir","trop petite"], whyFr:"Pour grandir.", whyAr:"لتنمو."},
-    {label:"اختيار", type:"mcq", qFr:"Quel insecte ne passe pas par la nymphose ?", qAr:"أي حشرة لا تمر بمرحلة العذراء؟", o:[{fr:"Le papillon", ar:"الفراشة"},{fr:"La sauterelle", ar:"الجرادة"},{fr:"L'abeille", ar:"النحلة"}], a:1, whyFr:"La sauterelle mue sans nymphose.", whyAr:"الجرادة تنسلخ بدون عذراء."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il après la mue ? (Mot clé)", qAr:"ماذا يحدث بعد السلخ؟ (الكلمة المفتاحية)", answer:["grandit","plus grande"], whyFr:"L'insecte grandit.", whyAr:"تكبر الحشرة."},
-    {label:"صحح", type:"input", qFr:"Corrige : Le papillon ne pond pas.", qAr:"صحح: الفراشة لا تبيض.", answer:["pond","pond des œufs","pond des oeufs"], whyFr:"Le papillon pond.", whyAr:"الفراشة تبيض."},
-    {label:"أكمل", type:"input", qFr:"La larve du papillon s'appelle...", qAr:"يرقة الفراشة تسمى...", answer:["chenille"], whyFr:"C'est la chenille.", whyAr:"هذه هي الدودة."},
-    {label:"مقارنة", type:"input", qFr:"Qui mange beaucoup ? (Larve ou Adulte)", qAr:"من يأكل كثيراً؟ (Larve أو Adulte)", answer:["larve"], whyFr:"La larve mange beaucoup.", whyAr:"اليرقة تأكل كثيراً."},
-    {label:"اختيار", type:"mcq", qFr:"Les insectes ont un corps en...", qAr:"الحشرات لها جسم من...", o:[{fr:"3 parties", ar:"3 أجزاء"},{fr:"2 parties", ar:"جزئين"},{fr:"5 parties", ar:"5 أجزاء"}], a:0, whyFr:"Tête, thorax, abdomen.", whyAr:"رأس، صدر، بطن."},
-    {label:"علل", type:"input", qFr:"Pourquoi l'adulte peut voler ? (Mot clé)", qAr:"لماذا تستطيع الحشرة الكاملة الطيران؟ (الكلمة المفتاحية)", answer:["ailes"], whyFr:"Grâce à ses ailes.", whyAr:"بفضل أجنحتها."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que fait la femelle après l'accouplement ? (Mot clé)", qAr:"ماذا تفعل الأنثى بعد التزاوج؟ (الكلمة المفتاحية)", answer:["pond","pond des œufs","pond des oeufs"], whyFr:"Elle pond des œufs.", whyAr:"تبيض."},
-    {label:"صحح", type:"input", qFr:"Corrige : La nymphe est un adulte.", qAr:"صحح: العذراء هي حشرة كاملة.", answer:["pas un adulte","stade","nymphe"], whyFr:"La nymphe n'est pas un adulte.", whyAr:"العذراء ليست حشرة كاملة."},
-    {label:"أكمل", type:"input", qFr:"Le papillon a des ... colorées.", qAr:"الفراشة لها ... ملونة.", answer:["ailes"], whyFr:"Le papillon a des ailes.", whyAr:"الفراشة لها أجنحة."},
-    {label:"اختيار", type:"mcq", qFr:"La métamorphose est...", qAr:"التحول هو...", o:[{fr:"Un changement de forme", ar:"تغيير في الشكل"},{fr:"Un repas", ar:"وجبة"},{fr:"Un vol", ar:"طيران"}], a:0, whyFr:"C'est un changement de forme.", whyAr:"هو تغيير في الشكل."},
-    {label:"مصطلح علمي", type:"input", qFr:"L'animal qui a 6 pattes est un...", qAr:"الحيوان الذي له 6 أرجل هو...", answer:["insecte"], whyFr:"C'est un insecte.", whyAr:"هذا حشرة."},
-    {label:"علل", type:"input", qFr:"Pourquoi la chenille est sur les feuilles ? (Mot clé)", qAr:"لماذا اليرقة على الأوراق؟ (الكلمة المفتاحية)", answer:["manger","se nourrir","nourriture"], whyFr:"Pour manger les feuilles.", whyAr:"لتأكل الأوراق."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si la nymphe est dérangée ? (Mot clé)", qAr:"ماذا يحدث لو أزعجنا العذراء؟ (الكلمة المفتاحية)", answer:["meurt","ne devient pas adulte","problème"], whyFr:"Elle peut mourir.", whyAr:"قد تموت."},
-    {label:"صحح", type:"input", qFr:"Corrige : La larve a des ailes.", qAr:"صحح: اليرقة لها أجنحة.", answer:["pas d'ailes","pas de ailes"], whyFr:"La larve n'a pas d'ailes.", whyAr:"اليرقة ليس لها أجنحة."},
-    {label:"اختيار", type:"mcq", qFr:"Qui pond les œufs ?", qAr:"من يبيض؟", o:[{fr:"Le mâle", ar:"الذكر"},{fr:"La femelle", ar:"الأنثى"},{fr:"La larve", ar:"اليرقة"}], a:1, whyFr:"La femelle pond.", whyAr:"الأنثى تبيض."},
-    {label:"أكمل", type:"input", qFr:"Le stade de repos est la ...", qAr:"مرحلة الراحة هي ...", answer:["nymphe"], whyFr:"C'est la nymphe.", whyAr:"هذه هي العذراء."},
-    {label:"علل", type:"input", qFr:"Pourquoi les insectes sont importants ? (Mot clé)", qAr:"لماذا الحشرات مهمة؟ (الكلمة المفتاحية)", answer:["pollinisation","nourriture","chaîne alimentaire"], whyFr:"Ils aident la nature.", whyAr:"تساعد الطبيعة."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si on supprime les insectes ? (Mot clé)", qAr:"ماذا يحدث لو أزلنا الحشرات؟ (الكلمة المفتاحية)", answer:["déséquilibre","problème","pas de pollinisation"], whyFr:"La nature sera déséquilibrée.", whyAr:"ستختل الطبيعة."},
-    {label:"صحح", type:"input", qFr:"Corrige : Le papillon est une larve.", qAr:"صحح: الفراشة هي يرقة.", answer:["adulte","papillon adulte"], whyFr:"Le papillon est un adulte.", whyAr:"الفراشة حشرة كاملة."},
-    {label:"مصطلح علمي", type:"input", qFr:"Le stade final est l'...", qAr:"المرحلة النهائية هي ...", answer:["adulte"], whyFr:"C'est l'adulte.", whyAr:"هذه الحشرة الكاملة."}
-  ]
-},
-{
-  id:'ch3', icon:'🌿', ar:'كيف تنمو النباتات؟', fr:"Chapitre 3 : Comment poussent les plantes ?", color:'linear-gradient(135deg,#84cc16,#65a30d)', scene:'🌿',
-  introFr:"La plante a besoin d'eau, de lumière et de terre.", introAr:"النبات يحتاج الماء والضوء والتربة.",
-  quiz:[
-    {label:"اختيار", type:"mcq", qFr:"Quelle partie absorbe l'eau ?", qAr:"أي جزء يمتص الماء؟", o:[{fr:"Les racines", ar:"الجذور"},{fr:"Les feuilles", ar:"الأوراق"},{fr:"La fleur", ar:"الزهرة"}], a:0, whyFr:"Les racines absorbent l'eau.", whyAr:"الجذور تمتص الماء."},
-    {label:"مصطلح علمي", type:"input", qFr:"La fabrication de nourriture s'appelle...", qAr:"صنع الغذاء يسمى...", answer:["photosynthèse","photosynthese"], whyFr:"C'est la photosynthèse.", whyAr:"هذا هو البناء الضوئي."},
-    {label:"أكمل", type:"input", qFr:"La ... transporte l'eau.", qAr:"الـ ... تنقل الماء.", answer:["tige"], whyFr:"La tige transporte l'eau.", whyAr:"الساق تنقل الماء."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il après la germination ? (Mot clé)", qAr:"ماذا يحدث بعد الإنبات؟ (الكلمة المفتاحية)", answer:["plante","pousse","jeune plante"], whyFr:"Une jeune plante pousse.", whyAr:"ينمو نبات صغير."},
-    {label:"علل", type:"input", qFr:"Pourquoi les racines poussent vers le bas ? (Mot clé)", qAr:"لماذا تنمو الجذور لأسفل؟ (الكلمة المفتاحية)", answer:["chercher l'eau","eau"], whyFr:"Pour chercher l'eau.", whyAr:"للبحث عن الماء."},
-    {label:"مقارنة", type:"input", qFr:"Qui capte la lumière ? (Racines ou Feuilles)", qAr:"من يلتقط الضوء؟ (Racines أو Feuilles)", answer:["feuilles"], whyFr:"Les feuilles captent la lumière.", whyAr:"الأوراق تلتقط الضوء."},
-    {label:"صحح", type:"input", qFr:"Corrige : Les feuilles absorbent l'eau.", qAr:"صحح: الأوراق تمتص الماء.", answer:["racines","les racines"], whyFr:"Ce sont les racines.", whyAr:"الجذور هي التي تمتص."},
-    {label:"اختيار", type:"mcq", qFr:"De quoi la plante a besoin ?", qAr:"ماذا يحتاج النبات؟", o:[{fr:"Eau et lumière", ar:"ماء وضوء"},{fr:"Sucre", ar:"سكر"},{fr:"Vent", ar:"رياح"}], a:0, whyFr:"Eau et lumière sont essentiels.", whyAr:"الماء والضوء ضروريان."},
-    {label:"أكمل", type:"input", qFr:"La ... devient un fruit.", qAr:"الـ ... تتحول إلى ثمرة.", answer:["fleur"], whyFr:"La fleur devient un fruit.", whyAr:"الزهرة تتحول إلى ثمرة."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il dans le noir ? (Mot clé)", qAr:"ماذا يحدث في الظلام؟ (الكلمة المفتاحية)", answer:["pas de photosynthèse","pas de photosynthese","meurt"], whyFr:"Pas de photosynthèse.", whyAr:"لا يوجد بناء ضوئي."},
-    {label:"مصطلح علمي", type:"input", qFr:"Le début de la pousse s'appelle...", qAr:"بداية النمو تسمى...", answer:["germination"], whyFr:"C'est la germination.", whyAr:"هذا هو الإنبات."},
-    {label:"علل", type:"input", qFr:"Pourquoi les plantes sont vertes ? (Mot clé)", qAr:"لماذا النباتات خضراء؟ (الكلمة المفتاحية)", answer:["chlorophylle"], whyFr:"À cause de la chlorophylle.", whyAr:"بسبب الكلوروفيل."},
-    {label:"اختيار", type:"mcq", qFr:"Qui contient les graines ?", qAr:"من يحتوي على البذور؟", o:[{fr:"Le fruit", ar:"الثمرة"},{fr:"La racine", ar:"الجذر"},{fr:"La tige", ar:"الساق"}], a:0, whyFr:"Le fruit contient les graines.", whyAr:"الثمرة تحتوي على البذور."},
-    {label:"صحح", type:"input", qFr:"Corrige : Les plantes n'ont pas besoin de lumière.", qAr:"صحح: النباتات لا تحتاج الضوء.", answer:["ont besoin de lumière","ont besoin de lumiere","besoin"], whyFr:"Elles ont besoin de lumière.", whyAr:"تحتاج الضوء."},
-    {label:"مقارنة", type:"input", qFr:"Qui transporte l'eau ? (Tige ou Fleur)", qAr:"من ينقل الماء؟ (Tige أو Fleur)", answer:["tige"], whyFr:"La tige transporte l'eau.", whyAr:"الساق تنقل الماء."},
-    {label:"أكمل", type:"input", qFr:"La graine a besoin d'... pour germer.", qAr:"البذرة تحتاج ... لتنبت.", answer:["eau"], whyFr:"L'eau est nécessaire.", whyAr:"الماء ضروري."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il après la pollinisation ? (Mot clé)", qAr:"ماذا يحدث بعد التلقيح؟ (الكلمة المفتاحية)", answer:["fruit","devient un fruit"], whyFr:"La fleur devient un fruit.", whyAr:"الزهرة تصبح ثمرة."},
-    {label:"علل", type:"input", qFr:"Pourquoi les feuilles sont importantes ? (Mot clé)", qAr:"لماذا الأوراق مهمة؟ (الكلمة المفتاحية)", answer:["photosynthèse","photosynthese","nourriture"], whyFr:"Pour la photosynthèse.", whyAr:"للبناء الضوئي."},
-    {label:"اختيار", type:"mcq", qFr:"Rôle des racines ?", qAr:"دور الجذور؟", o:[{fr:"Fixer et absorber", ar:"تثبيت وامتصاص"},{fr:"Photosynthèse", ar:"بناء ضوئي"},{fr:"Attirer les insectes", ar:"جذب الحشرات"}], a:0, whyFr:"Fixer et absorber.", whyAr:"تثبت وتمتص."},
-    {label:"مصطلح علمي", type:"input", qFr:"L'organe qui produit les graines est...", qAr:"العضو الذي ينتج البذور هو...", answer:["fruit","le fruit"], whyFr:"C'est le fruit.", whyAr:"هذه الثمرة."},
-    {label:"أكمل", type:"input", qFr:"Les ... sont dans le sol.", qAr:"الـ ... في التربة.", answer:["racines"], whyFr:"Les racines sont dans le sol.", whyAr:"الجذور في التربة."},
-    {label:"علل", type:"input", qFr:"Pourquoi la plante a besoin de soleil ? (Mot clé)", qAr:"لماذا تحتاج النبتة للشمس؟ (الكلمة المفتاحية)", answer:["photosynthèse","photosynthese","lumière","lumiere"], whyFr:"Pour la photosynthèse.", whyAr:"للبناء الضوئي."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si on arrache les racines ? (Mot clé)", qAr:"ماذا يحدث لو اقتلعنا الجذور؟ (الكلمة المفتاحية)", answer:["meurt","elle meurt","pas d'eau"], whyFr:"La plante meurt.", whyAr:"النبتة تموت."},
-    {label:"صحح", type:"input", qFr:"Corrige : La fleur devient une racine.", qAr:"صحح: الزهرة تصبح جذراً.", answer:["fruit","un fruit"], whyFr:"La fleur devient un fruit.", whyAr:"الزهرة تصبح ثمرة."},
-    {label:"اختيار", type:"mcq", qFr:"Quel organe boit l'eau ?", qAr:"أي عضو يشرب الماء؟", o:[{fr:"La racine", ar:"الجذر"},{fr:"La feuille", ar:"الورقة"},{fr:"Le fruit", ar:"الثمرة"}], a:0, whyFr:"La racine boit l'eau.", whyAr:"الجذر يشرب الماء."},
-    {label:"مقارنة", type:"input", qFr:"Qui est sous terre ? (Racine ou Feuille)", qAr:"من تحت الأرض؟ (Racine أو Feuille)", answer:["racine"], whyFr:"La racine est sous terre.", whyAr:"الجذر تحت الأرض."},
-    {label:"أكمل", type:"input", qFr:"Le ... devient une plante.", qAr:"الـ ... تصبح نبتة.", answer:["grain","graine"], whyFr:"La graine devient une plante.", whyAr:"البذرة تصبح نبتة."},
-    {label:"علل", type:"input", qFr:"Pourquoi le fruit est important ? (Mot clé)", qAr:"لماذا الثمرة مهمة؟ (الكلمة المفتاحية)", answer:["graines","protège les graines","protege les graines"], whyFr:"Il contient les graines.", whyAr:"تحتوي على البذور."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que devient la graine ? (Mot clé)", qAr:"ماذا تصبح البذرة؟ (الكلمة المفتاحية)", answer:["plante","nouvelle plante"], whyFr:"Elle devient une plante.", whyAr:"تصبح نبتة."},
-    {label:"صحح", type:"input", qFr:"Corrige : La tige est sous terre.", qAr:"صحح: الساق تحت الأرض.", answer:["racine","la racine"], whyFr:"La racine est sous terre.", whyAr:"الجذر تحت الأرض."},
-    {label:"اختيار", type:"mcq", qFr:"Qui fait la photosynthèse ?", qAr:"من يقوم بالبناء الضوئي؟", o:[{fr:"Les feuilles", ar:"الأوراق"},{fr:"Les racines", ar:"الجذور"},{fr:"Les graines", ar:"البذور"}], a:0, whyFr:"Les feuilles font la photosynthèse.", whyAr:"الأوراق تقوم بالبناء الضوئي."},
-    {label:"مصطلح علمي", type:"input", qFr:"Le transport de l'eau se fait par la...", qAr:"نقل الماء يتم بواسطة...", answer:["tige"], whyFr:"La tige.", whyAr:"الساق."},
-    {label:"أكمل", type:"input", qFr:"La ... attire les insectes.", qAr:"الـ ... تجذب الحشرات.", answer:["fleur"], whyFr:"La fleur attire les insectes.", whyAr:"الزهرة تجذب الحشرات."},
-    {label:"علل", type:"input", qFr:"Pourquoi on arrose les plantes ? (Mot clé)", qAr:"لماذا نسقي النباتات؟ (الكلمة المفتاحية)", answer:["eau","boire","survivre"], whyFr:"Pour donner de l'eau.", whyAr:"لإعطاء الماء."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si la plante a trop d'eau ? (Mot clé)", qAr:"ماذا يحدث لو زاد الماء جداً؟ (الكلمة المفتاحية)", answer:["meurt","pourrit"], whyFr:"Elle peut mourir.", whyAr:"قد تموت."},
-    {label:"صحح", type:"input", qFr:"Corrige : Le fruit devient une fleur.", qAr:"صحح: الثمرة تصبح زهرة.", answer:["fleur devient fruit","la fleur"], whyFr:"La fleur devient un fruit.", whyAr:"الزهرة تصبح ثمرة."},
-    {label:"اختيار", type:"mcq", qFr:"La graine a besoin de...", qAr:"البذرة تحتاج...", o:[{fr:"Eau et chaleur", ar:"ماء وحرارة"},{fr:"Vent", ar:"رياح"},{fr:"Sucre", ar:"سكر"}], a:0, whyFr:"Eau et chaleur.", whyAr:"ماء وحرارة."},
-    {label:"مقارنة", type:"input", qFr:"Qui contient les graines ? (Fleur ou Fruit)", qAr:"من يحتوي البذور؟ (Fleur أو Fruit)", answer:["fruit"], whyFr:"Le fruit contient les graines.", whyAr:"الثمرة تحتوي البذور."},
-    {label:"أكمل", type:"input", qFr:"La plante a besoin de ... pour la photosynthèse.", qAr:"النبتة تحتاج ... للبناء الضوئي.", answer:["lumière","lumiere","soleil"], whyFr:"Elle a besoin de lumière.", whyAr:"تحتاج الضوء."},
-    {label:"علل", type:"input", qFr:"Pourquoi les racines sont longues ? (Mot clé)", qAr:"لماذا الجذور طويلة؟ (الكلمة المفتاحية)", answer:["chercher l'eau","eau","absorber"], whyFr:"Pour chercher l'eau.", whyAr:"للبحث عن الماء."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si on met la plante dans le noir ? (Mot clé)", qAr:"ماذا يحدث لو وضعنا النبتة في الظلام؟ (الكلمة المفتاحية)", answer:["meurt","pas de photosynthèse","pas de photosynthese"], whyFr:"Elle ne fait plus la photosynthèse.", whyAr:"لم تعد تقوم بالبناء الضوئي."},
-    {label:"صحح", type:"input", qFr:"Corrige : La feuille transporte l'eau.", qAr:"صحح: الورقة تنقل الماء.", answer:["tige","la tige"], whyFr:"C'est la tige.", whyAr:"هذه الساق."},
-    {label:"اختيار", type:"mcq", qFr:"Qui fixe la plante au sol ?", qAr:"من يثبت النبتة في الأرض؟", o:[{fr:"Les racines", ar:"الجذور"},{fr:"La tige", ar:"الساق"},{fr:"La fleur", ar:"الزهرة"}], a:0, whyFr:"Les racines fixent.", whyAr:"الجذور تثبت."},
-    {label:"مصطلح علمي", type:"input", qFr:"La partie verte qui capte la lumière est...", qAr:"الجزء الأخضر الذي يلتقط الضوء هو...", answer:["feuille","les feuilles"], whyFr:"Ce sont les feuilles.", whyAr:"هذه هي الأوراق."},
-    {label:"أكمل", type:"input", qFr:"Le ... contient les graines.", qAr:"الـ ... يحتوي على البذور.", answer:["fruit"], whyFr:"Le fruit.", whyAr:"الثمرة."},
-    {label:"علل", type:"input", qFr:"Pourquoi la plante est importante pour nous ? (Mot clé)", qAr:"لماذا النبتة مهمة لنا؟ (الكلمة المفتاحية)", answer:["oxygène","oxygene","nourriture"], whyFr:"Elle donne de l'oxygène.", whyAr:"تعطينا الأكسجين."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si la graine n'a pas d'eau ? (Mot clé)", qAr:"ماذا يحدث لو لم تحصل البذرة على ماء؟ (الكلمة المفتاحية)", answer:["ne germe pas","pas germer"], whyFr:"Elle ne germe pas.", whyAr:"لن تنبت."},
-    {label:"صحح", type:"input", qFr:"Corrige : Les fleurs font la photosynthèse.", qAr:"صحح: الأزهار تقوم بالبناء الضوئي.", answer:["feuilles","les feuilles"], whyFr:"Ce sont les feuilles.", whyAr:"الأوراق هي التي تقوم بذلك."},
-    {label:"اختيار", type:"mcq", qFr:"Quel est le rôle de la fleur ?", qAr:"ما دور الزهرة؟", o:[{fr:"Faire des fruits", ar:"صنع الثمار"},{fr:"Absorber l'eau", ar:"امتصاص الماء"},{fr:"Transporter l'eau", ar:"نقل الماء"}], a:0, whyFr:"La fleur fait des fruits.", whyAr:"الزهرة تصنع الثمار."},
-    {label:"مقارنة", type:"input", qFr:"Qui est au-dessus du sol ? (Racine ou Tige)", qAr:"من فوق الأرض؟ (Racine أو Tige)", answer:["tige"], whyFr:"La tige est au-dessus.", whyAr:"الساق فوق الأرض."}
-  ]
-},
-{
-  id:'ch4', icon:'💡', ar:'خصائص الضوء', fr:"Chapitre 4 : Les propriétés de la lumière", color:'linear-gradient(135deg,#38bdf8,#0ea5e9)', scene:'💡',
-  introFr:"La lumière se déplace en ligne droite.", introAr:"الضوء يتحرك في خط مستقيم.",
-  quiz:[
-    {label:"اختيار", type:"mcq", qFr:"Comment se déplace la lumière ?", qAr:"كيف يتحرك الضوء؟", o:[{fr:"En ligne droite", ar:"في خط مستقيم"},{fr:"En cercle", ar:"في دائرة"},{fr:"En zigzag", ar:"متعرج"}], a:0, whyFr:"En ligne droite.", whyAr:"في خط مستقيم."},
-    {label:"مصطلح علمي", type:"input", qFr:"Un objet qui laisse passer la lumière est...", qAr:"جسم يسمح بمرور الضوء هو...", answer:["transparent"], whyFr:"C'est transparent.", whyAr:"هذا شفاف."},
-    {label:"أكمل", type:"input", qFr:"Le soleil est une source ...", qAr:"الشمس مصدر ...", answer:["naturelle"], whyFr:"C'est naturel.", whyAr:"هذا طبيعي."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si un objet opaque bloque la lumière ? (Mot clé)", qAr:"ماذا يحدث لو حجب جسم معتم الضوء؟ (الكلمة المفتاحية)", answer:["ombre","une ombre"], whyFr:"Une ombre apparaît.", whyAr:"يظهر ظل."},
-    {label:"علل", type:"input", qFr:"Pourquoi voyons-nous les objets ? (Mot clé)", qAr:"لماذا نرى الأشياء؟ (الكلمة المفتاحية)", answer:["lumière","lumiere"], whyFr:"Grâce à la lumière.", whyAr:"بفضل الضوء."},
-    {label:"مقارنة", type:"input", qFr:"Qui bloque la lumière ? (Transparent ou Opaque)", qAr:"من يحجب الضوء؟ (Transparent أو Opaque)", answer:["opaque"], whyFr:"L'opaque bloque.", whyAr:"المعتم يحجب."},
-    {label:"صحح", type:"input", qFr:"Corrige : La lumière se déplace en zigzag.", qAr:"صحح: الضوء يتحرك متعرجاً.", answer:["ligne droite","en ligne droite"], whyFr:"En ligne droite.", whyAr:"في خط مستقيم."},
-    {label:"اختيار", type:"mcq", qFr:"Source de lumière artificielle ?", qAr:"مصدر ضوء صناعي؟", o:[{fr:"La lampe", ar:"المصباح"},{fr:"Le soleil", ar:"الشمس"},{fr:"Les étoiles", ar:"النجوم"}], a:0, whyFr:"La lampe est artificielle.", whyAr:"المصباح صناعي."},
-    {label:"أكمل", type:"input", qFr:"Le verre est un objet ...", qAr:"الزجاج جسم ...", answer:["transparent"], whyFr:"Le verre est transparent.", whyAr:"الزجاج شفاف."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que fait un miroir avec la lumière ? (Mot clé)", qAr:"ماذا تفعل المرآة بالضوء؟ (الكلمة المفتاحية)", answer:["réfléchit","reflechit","reflète","reflete"], whyFr:"Il la réfléchit.", whyAr:"تعكسها."},
-    {label:"مصطلح علمي", type:"input", qFr:"Le rebond de la lumière s'appelle...", qAr:"ارتداد الضوء يسمى...", answer:["réflexion","reflexion"], whyFr:"C'est la réflexion.", whyAr:"هذا هو الانعكاس."},
-    {label:"علل", type:"input", qFr:"Pourquoi le bois est opaque ? (Mot clé)", qAr:"لماذا الخشب معتم؟ (الكلمة المفتاحية)", answer:["bloque la lumière","bloque la lumiere","bloque"], whyFr:"Il bloque la lumière.", whyAr:"يحجب الضوء."},
-    {label:"اختيار", type:"mcq", qFr:"Qu'est-ce qui crée une ombre ?", qAr:"ما الذي يخلق الظل؟", o:[{fr:"Un objet opaque", ar:"جسم معتم"},{fr:"Un objet transparent", ar:"جسم شفاف"},{fr:"La lumière", ar:"الضوء"}], a:0, whyFr:"Un objet opaque.", whyAr:"جسم معتم."},
-    {label:"صحح", type:"input", qFr:"Corrige : Le soleil est artificiel.", qAr:"صحح: الشمس صناعية.", answer:["naturelle","naturel","source naturelle"], whyFr:"Il est naturel.", whyAr:"هي طبيعية."},
-    {label:"مقارنة", type:"input", qFr:"Qui laisse passer un peu de lumière ? (Translucide ou Transparent)", qAr:"من يسمح بمرور قليل من الضوء؟ (Translucide أو Transparent)", answer:["translucide"], whyFr:"Le translucide laisse passer un peu.", whyAr:"شبه الشفاف يسمح بالقليل."},
-    {label:"أكمل", type:"input", qFr:"L'... se forme derrière un objet opaque.", qAr:"الـ ... يتكون خلف جسم معتم.", answer:["ombre"], whyFr:"L'ombre se forme.", whyAr:"الظل يتكون."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si on éclaire un objet transparent ? (Mot clé)", qAr:"ماذا يحدث لو أضأنا جسماً شفافاً؟ (الكلمة المفتاحية)", answer:["passe à travers","passe a travers","traverse"], whyFr:"La lumière passe.", whyAr:"الضوء يمر."},
-    {label:"علل", type:"input", qFr:"Pourquoi ne voit-on pas dans le noir ? (Mot clé)", qAr:"لماذا لا نرى في الظلام؟ (الكلمة المفتاحية)", answer:["pas de lumière","pas de lumiere","il n'y a pas de lumière"], whyFr:"Il n'y a pas de lumière.", whyAr:"لا يوجد ضوء."},
-    {label:"اختيار", type:"mcq", qFr:"Le papier calque est...", qAr:"ورق الكالك...", o:[{fr:"translucide", ar:"شبه شفاف"},{fr:"transparent", ar:"شفاف"},{fr:"opaque", ar:"معتم"}], a:0, whyFr:"Il est translucide.", whyAr:"هو شبه شفاف."},
-    {label:"صحح", type:"input", qFr:"Corrige : Un miroir bloque la lumière.", qAr:"صحح: المرآة تحجب الضوء.", answer:["réfléchit","reflechit","reflète"], whyFr:"Il réfléchit.", whyAr:"تعكس."},
-    {label:"مصطلح علمي", type:"input", qFr:"Un objet qui ne laisse pas passer la lumière est...", qAr:"جسم لا يسمح بمرور الضوء هو...", answer:["opaque"], whyFr:"C'est opaque.", whyAr:"هذا معتم."},
-    {label:"أكمل", type:"input", qFr:"La lumière du soleil est ...", qAr:"ضوء الشمس ...", answer:["naturelle"], whyFr:"Elle est naturelle.", whyAr:"هو طبيعي."},
-    {label:"علل", type:"input", qFr:"Pourquoi on voit notre ombre sur le mur ? (Mot clé)", qAr:"لماذا نرى ظلنا على الحائط؟ (الكلمة المفتاحية)", answer:["bloque la lumière","bloque la lumiere","objet opaque"], whyFr:"Notre corps bloque la lumière.", whyAr:"جسمنا يحجب الضوء."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si on met un objet transparent devant la lumière ? (Mot clé)", qAr:"ماذا يحدث لو وضعنا جسماً شفافاً أمام الضوء؟ (الكلمة المفتاحية)", answer:["passe","traverse"], whyFr:"La lumière passe.", whyAr:"الضوء يمر."},
-    {label:"مقارنة", type:"input", qFr:"Qui fait une ombre noire ? (Transparent ou Opaque)", qAr:"من يصنع ظلاً أسود؟ (Transparent أو Opaque)", answer:["opaque"], whyFr:"L'opaque fait une ombre.", whyAr:"المعتم يصنع ظلاً."},
-    {label:"صحح", type:"input", qFr:"Corrige : La lumière est lente.", qAr:"صحح: الضوء بطيء.", answer:["rapide","très rapide","tres rapide"], whyFr:"Le soleil est rapide.", whyAr:"الضوء سريع."},
-    {label:"اختيار", type:"mcq", qFr:"Quelle source est naturelle ?", qAr:"أي مصدر طبيعي؟", o:[{fr:"Le soleil", ar:"الشمس"},{fr:"La lampe", ar:"المصباح"},{fr:"Le feu", ar:"النار"}], a:0, whyFr:"Le soleil est naturel.", whyAr:"الشمس طبيعية."},
-    {label:"أكمل", type:"input", qFr:"Le ... est un objet opaque.", qAr:"الـ ... جسم معتم.", answer:["bois","mur","table"], whyFr:"Le bois est opaque.", whyAr:"الخشب معتم."},
-    {label:"علل", type:"input", qFr:"Pourquoi le verre est transparent ? (Mot clé)", qAr:"لماذا الزجاج شفاف؟ (الكلمة المفتاحية)", answer:["laisse passer la lumière","laisse passer la lumiere","laisse passer"], whyFr:"Il laisse passer.", whyAr:"يسمح بالمرور."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que fait le miroir ? (Mot clé)", qAr:"ماذا تفعل المرآة؟ (الكلمة المفتاحية)", answer:["réfléchit","reflechit","reflète"], whyFr:"Il réfléchit.", whyAr:"تعكس."},
-    {label:"مصطلح علمي", type:"input", qFr:"Objet qui laisse passer un peu de lumière est...", qAr:"جسم يسمح بقليل من الضوء هو...", answer:["translucide"], whyFr:"C'est translucide.", whyAr:"هذا شبه شفاف."},
-    {label:"صحح", type:"input", qFr:"Corrige : L'ombre est un objet.", qAr:"صحح: الظل هو جسم.", answer:["pas un objet","ombre"], whyFr:"L'ombre n'est pas un objet.", whyAr:"الظل ليس جسماً."},
-    {label:"اختيار", type:"mcq", qFr:"La lumière nous permet de...", qAr:"الضوء يسمح لنا بـ...", o:[{fr:"Voir", ar:"الرؤية"},{fr:"Manger", ar:"الأكل"},{fr:"Dormir", ar:"النوم"}], a:0, whyFr:"Voir les objets.", whyAr:"رؤية الأشياء."},
-    {label:"أكمل", type:"input", qFr:"La lumière se déplace en ...", qAr:"الضوء يتحرك في ...", answer:["ligne droite"], whyFr:"En ligne droite.", whyAr:"خط مستقيم."},
-    {label:"علل", type:"input", qFr:"Pourquoi le carton est opaque ? (Mot clé)", qAr:"لماذا الكرتون معتم؟ (الكلمة المفتاحية)", answer:["bloque la lumière","bloque la lumiere","bloque"], whyFr:"Il bloque.", whyAr:"يحجب."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il dans une chambre noire ? (Mot clé)", qAr:"ماذا يحدث في غرفة مظلمة؟ (الكلمة المفتاحية)", answer:["on ne voit rien","obscurité","obscurite"], whyFr:"On ne voit rien.", whyAr:"لا نرى شيئاً."},
-    {label:"مقارنة", type:"input", qFr:"Qui est le plus fort ? (Soleil ou Lampe)", qAr:"من الأقوى؟ (Soleil أو Lampe)", answer:["soleil"], whyFr:"Le soleil.", whyAr:"الشمس."},
-    {label:"صحح", type:"input", qFr:"Corrige : Le bois est transparent.", qAr:"صحح: الخشب شفاف.", answer:["opaque"], whyFr:"Il est opaque.", whyAr:"هو معتم."},
-    {label:"اختيار", type:"mcq", qFr:"Un objet opaque est...", qAr:"الجسم المعتم هو...", o:[{fr:"Non transparent", ar:"غير شفاف"},{fr:"Transparent", ar:"شفاف"},{fr:"Lumineux", ar:"مضيء"}], a:0, whyFr:"Il n'est pas transparent.", whyAr:"هو غير شفاف."},
-    {label:"أكمل", type:"input", qFr:"La ... est une source naturelle.", qAr:"الـ ... مصدر طبيعي.", answer:["soleil","étoile","etoile"], whyFr:"Le soleil.", whyAr:"الشمس."},
-    {label:"علل", type:"input", qFr:"Pourquoi on fait un miroir avec du verre ? (Mot clé)", qAr:"لماذا نصنع المرآة من الزجاج؟ (الكلمة المفتاحية)", answer:["réfléchit","reflechit","reflète"], whyFr:"Pour réfléchir la lumière.", whyAr:"لتعكس الضوء."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que se passe-t-il si la lumière est bloquée ? (Mot clé)", qAr:"ماذا يحدث لو انحجب الضوء؟ (الكلمة المفتاحية)", answer:["ombre"], whyFr:"Une ombre apparaît.", whyAr:"يظهر ظل."},
-    {label:"مصطلح علمي", type:"input", qFr:"La lumière du soleil est...", qAr:"ضوء الشمس هو...", answer:["naturelle","lumière naturelle","lumiere naturelle"], whyFr:"Elle est naturelle.", whyAr:"هو طبيعي."},
-    {label:"صحح", type:"input", qFr:"Corrige : La lumière ne se déplace pas.", qAr:"صحح: الضوء لا يتحرك.", answer:["se déplace","se deplace","en ligne droite"], whyFr:"Il se déplace.", whyAr:"هو يتحرك."},
-    {label:"اختيار", type:"mcq", qFr:"Le papier calque fait une ombre...", qAr:"ورق الكالك يصنع ظلاً...", o:[{fr:"Floue", ar:"ضبابي"},{fr:"Noire", ar:"أسود"},{fr:"Aucune", ar:"لا يوجد"}], a:0, whyFr:"Il est translucide.", whyAr:"لأنه شبه شفاف."},
-    {label:"أكمل", type:"input", qFr:"Le ... réfléchit la lumière.", qAr:"الـ ... يعكس الضوء.", answer:["miroir"], whyFr:"Le miroir.", whyAr:"المرآة."},
-    {label:"علل", type:"input", qFr:"Pourquoi on a besoin de lumière pour lire ? (Mot clé)", qAr:"لماذا نحتاج الضوء للقراءة؟ (الكلمة المفتاحية)", answer:["voir","voir les lettres","lire"], whyFr:"Pour voir les lettres.", whyAr:"لرؤية الحروف."},
-    {label:"ماذا يحدث بعد", type:"input", qFr:"Que fait la lumière sur un miroir ? (Mot clé)", qAr:"ماذا يفعل الضوء على المرآة؟ (الكلمة المفتاحية)", answer:["réfléchit","reflechit","rebondit"], whyFr:"Il est réfléchi.", whyAr:"ينعكس."},
-    {label:"مقارنة", type:"input", qFr:"Qui est transparent ? (Eau claire ou Bois)", qAr:"ما هو الشفاف؟ (Eau claire أو Bois)", answer:["eau","eau claire"], whyFr:"L'eau claire est transparente.", whyAr:"الماء الصافي شفاف."},
-    {label:"صحح", type:"input", qFr:"Corrige : La lumière est un son.", qAr:"صحح: الضوء هو صوت.", answer:["pas un son","lumière","lumiere","onde"], whyFr:"La lumière n'est pas un son.", whyAr:"الضوء ليس صوتاً."},
-    {label:"اختيار", type:"mcq", qFr:"Qui ne laisse pas passer la lumière ?", qAr:"من لا يسمح بمرور الضوء؟", o:[{fr:"Le verre", ar:"الزجاج"},{fr:"Le métal", ar:"المعدن"},{fr:"L'eau", ar:"الماء"}], a:1, whyFr:"Le métal est opaque.", whyAr:"المعدن معتم."}
-  ]
-}
-];
-
-const state = { stars: +(localStorage.getItem('hv_stars') || 0), done: JSON.parse(localStorage.getItem('hv_done') || '{}') };
-function save(){ localStorage.setItem('hv_stars', state.stars); localStorage.setItem('hv_done', JSON.stringify(state.done)); document.getElementById('starBox').textContent = '⭐ ' + state.stars; }
-save();
-
-function confetti(){ const em = ['⭐','🎉','✨','💖','🌟','🎈','🏅']; for(let i=0;i<26;i++){ const s = document.createElement('span'); s.className = 'confetti'; s.textContent = em[Math.floor(Math.random()*em.length)]; s.style.left = Math.random()*100 + 'vw'; s.style.fontSize = (16 + Math.random()*22) + 'px'; s.style.animationDuration = (1.6 + Math.random()*1.6) + 's'; document.body.appendChild(s); setTimeout(()=>s.remove(), 3400); } }
-
-function normalize(str){ if(!str) return ""; return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/[.,!?']/g, ''); }
-
-const app = document.getElementById('app');
-
-function home(){
-  const doneCount = Object.keys(state.done).length;
-  const tiles = TOPICS.map(t=>`
-    <div class="tile ${state.done[t.id]?'done':''}" onclick="openTopic('${t.id}')">
-      ${state.done[t.id]?'<span class="ok">✅</span>':''}
-      <span class="big">${t.icon}</span>
-      <div class="ar">${t.ar}</div>
-      <div class="fr">${t.fr}</div>
-    </div>`).join('');
-
-  app.innerHTML = `
-  <div class="page">
-    <div class="hero">
-      <h1>أهلاً يا هيفن 👋</h1>
-      <p>تحدي الـ 200 سؤال! (50 سؤال لكل فصل) 📚</p>
-      <p style="margin-top:8px;font-size:14px;opacity:.92">خلصتي ${doneCount} من ${TOPICS.length} فصول · ⭐ ${state.stars} نجمة</p>
-    </div>
-    <div class="grid">${tiles}</div>
-    <div class="intro" style="margin-top:18px;border-right-color:#38bdf8">
-      <div class="frline">Most questions are writing! Read carefully and type the keyword.</div>
-      <div class="arline"><b>تنبيه لهيفن:</b> معظم الأسئلة كتابة! في أسئلة (علل / صحح / ماذا يحدث)، اكتبي <b>الكلمة المفتاحية</b> اللي اتعلمتيها بالفرنساوي. عندك 3 محاولات في كل سؤال 💪</div>
-    </div>
-  </div>`;
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function openTopic(id){
-  const t = TOPICS.find(x=>x.id===id);
-  if(!t) return;
-
-  const quiz = t.quiz.map((q,i)=>{
-    let content = '';
-    if(q.type === 'input'){
-      content = `
-        <div class="input-group">
-          <input type="text" class="text-input" id="inp-${t.id}-${i}" placeholder="Écris la réponse ici..." dir="ltr" onkeydown="if(event.key==='Enter') answerInput('${t.id}',${i})">
-          <button class="submit-btn" onclick="answerInput('${t.id}',${i})">تحقق</button>
+  <div class="container">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🏛️</div>
+        <div>
+          <h1>أكاديمية التاريخ</h1>
+          <p>الفصل الثاني: بناء الدولة الحديثة في مصر — الثالث الثانوي</p>
         </div>
-        <div class="why" style="display:none;"></div>`;
-    } else {
-      content = `
-        <div class="opts">
-          ${q.o.map((o,j)=>`<button class="opt" onclick="answerMCQ('${t.id}',${i},${j})">
-              <span class="ofr">${o.fr}</span><span class="oar">${o.ar}</span>
-            </button>`).join('')}
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn" id="studentBadgeBtn" onclick="openStudentModal()">👤 تسجيل الطالب</button>
+        <button class="pill-btn" id="syncStatusPill" title="حالة المزامنة">☁️ وضع محلي</button>
+        <button class="pill-btn" onclick="toggleTheme()" id="themeBtn">☀️ الوضع الورقي</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">التقدم في الأسئلة</span>
+        <span class="stat-val" id="statSolved">0 / 100</span>
+        <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">نسبة الدقة</span>
+        <span class="stat-val" id="statAccuracy">0%</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">الدروس المنتهية</span>
+        <span class="stat-val" id="statLessons">0 / 6</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">خزنة الأسئلة الصعبة</span>
+        <span class="stat-val" id="statVault">0</span>
+      </div>
+    </section>
+
+    <!-- Focus Music -->
+    <section class="music-bar">
+      <div class="music-controls">
+        <strong>🎵 موسيقى التركيز:</strong>
+        <button class="pill-btn" id="musicToggleBtn" onclick="toggleMusic()">▶️ تشغيل</button>
+        <select id="musicMode" onchange="changeMusicMode()">
+          <option value="strings">أوتار هادئة للتركيز</option>
+          <option value="piano">بيانو ليلي ناعم</option>
+          <option value="rain">مطر خفيف ونغمات هادئة</option>
+        </select>
+      </div>
+      <div class="music-controls">
+        <span style="font-size:0.82rem;color:var(--muted)">الصوت</span>
+        <input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.35" oninput="setMusicVolume(this.value)">
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('lessons', this)">📖 الشرح المبسط (6 دروس)</button>
+      <button class="tab-btn" onclick="switchTab('quiz', this)">🎯 بنك الأسئلة (100 سؤال)</button>
+      <button class="tab-btn" onclick="switchTab('vault', this)">🔐 خزنة الأسئلة الصعبة (<span id="vaultCountTab">0</span>)</button>
+    </nav>
+
+    <!-- Tab 1: Lessons -->
+    <section id="tab-lessons" class="tab-panel active"></section>
+
+    <!-- Tab 2: Quiz -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="badge" id="qNumberBadge">سؤال 1 من 100</span>
+            <span class="badge" id="qLevelBadge">سهل</span>
+            <span class="badge" id="qLessonBadge">الدرس 1</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="badge" id="streakBadge">🔥 سلسلة: 0</span>
+            <button class="pill-btn" onclick="toggleMap()">🗺️ خريطة الأسئلة</button>
+          </div>
         </div>
-        <div class="why" style="display:none;"></div>`;
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="qOptions"></div>
+        <div class="feedback-box" id="feedbackBox">
+          <div class="cheer" id="cheerMsg"></div>
+          <div id="expText" style="font-size:0.93rem;"></div>
+        </div>
+        <div class="quiz-nav">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" onclick="prevQuestion()">⬅️ رجوع</button>
+            <button class="btn" onclick="skipQuestion()">⏭️ تخطي للخزنة</button>
+          </div>
+          <button class="btn btn-primary" onclick="nextQuestion()">تقدم ➡️</button>
+        </div>
+        <div class="q-map" id="qMap" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Vault -->
+    <section id="tab-vault" class="tab-panel">
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <div>
+            <h2 style="color:var(--gold-bright);">🔐 خزنة الأسئلة الصعبة</h2>
+            <p style="font-size:0.88rem;color:var(--muted);">يُحفظ هنا تلقائياً أي سؤال أخطأت فيه أو قمت بتخطيه لتراجعه وتتقنه.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" onclick="startVaultChallenge()">⚔️ وضع التحدي</button>
+            <button class="btn" onclick="renderVault()">📋 وضع المراجعة</button>
+          </div>
+        </div>
+        <div id="vaultContainer"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <span>أكاديمية التاريخ — الفصل الثاني (بناء الدولة الحديثة في مصر)</span>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="pill-btn" onclick="resetProgress()">🔄 إعادة تعيين التقدم</button>
+        <button class="pill-btn" onclick="openTeacherLogin()">🔐 بوابة المدرس</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Student Login Modal -->
+  <div class="modal-backdrop" id="studentModal">
+    <div class="modal modal-sm">
+      <h2 style="color:var(--gold-bright);margin-bottom:8px;">أهلاً بك في أكاديمية التاريخ 👋</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:16px;">اكتب اسمك الثلاثي لمتابعة تقدمك وحفظ نتيجتك تلقائياً.</p>
+      <div class="form-group">
+        <label>الاسم الكامل للطالب:</label>
+        <input type="text" id="studentNameInput" placeholder="مثال: أحمد محمد محمود" />
+      </div>
+      <div class="form-group">
+        <label>المجموعة / الفصل (اختياري):</label>
+        <input type="text" id="studentGroupInput" placeholder="مثال: مجموعة السبت - 3 ثانوي" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+        <button class="btn" onclick="closeModal('studentModal')">إغلاق</button>
+        <button class="btn btn-primary" onclick="saveStudentProfile()">حفظ وبدء المذاكرة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher PIN Modal -->
+  <div class="modal-backdrop" id="teacherPinModal">
+    <div class="modal modal-sm">
+      <h2 style="color:var(--gold-bright);margin-bottom:8px;">🔐 بوابة المدرس</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">أدخل الرمز السري للوصول إلى لوحة متابعة الطلاب اللحظية.</p>
+      <div class="form-group">
+        <input type="password" id="teacherPinInput" placeholder="الرمز السري (الافتراضي: 2026)" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('teacherPinModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="verifyTeacherPin()">دخول</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Dashboard Modal -->
+  <div class="modal-backdrop" id="teacherDashModal">
+    <div class="modal">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;">
+        <div>
+          <h2 style="color:var(--gold-bright);">📊 لوحة تحكم المدرس — المتابعة اللحظية</h2>
+          <p id="teacherSyncNote" style="font-size:0.84rem;color:var(--muted);"></p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-success" onclick="exportCSV()">📥 تصدير Excel (CSV)</button>
+          <button class="btn" onclick="closeModal('teacherDashModal')">إغلاق</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="teacherKpis"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <input type="text" id="teacherSearch" placeholder="🔍 ابحث باسم الطالب أو المجموعة..." oninput="renderTeacherTable()" style="flex:1;min-width:200px;">
+        <select id="teacherSort" onchange="renderTeacherTable()">
+          <option value="recent">الأحدث نشاطاً</option>
+          <option value="accuracy">الأعلى دقة</option>
+          <option value="solved">الأكثر حلاً</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الطالب</th>
+              <th>المجموعة</th>
+              <th>المحلول</th>
+              <th>الدقة</th>
+              <th>الدروس</th>
+              <th>الخزنة</th>
+              <th>آخر نشاط</th>
+              <th>تفاصيل</th>
+            </tr>
+          </thead>
+          <tbody id="teacherTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="studentDetailBox" style="display:none;margin-top:16px;padding:14px;background:var(--bg-soft);border-radius:12px;border:1px solid var(--gold);"></div>
+
+      <div style="margin-top:20px;">
+        <h3 style="color:var(--gold-bright);margin-bottom:8px;">⚠️ أصعب الأسئلة على الطلاب</h3>
+        <div id="hardestQuestionsBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase Compat SDKs (للعمل المباشر على GitHub Pages بدون Build) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // =========================================================
+    // 1. إعدادات المدرس وقاعدة بيانات Firebase
+    // =========================================================
+    const TEACHER_PIN = "2026"; // يمكنك تغيير الرمز السري من هنا
+
+    // الصق بيانات مشروعك من Firebase Console هنا لتفعيل المتابعة اللحظية عن بُعد:
+    const USER_FIREBASE_CONFIG = {
+      apiKey: "ضع_مفتاحك_الأصلي_هنا",
+      authDomain: "history-fdbea.firebaseapp.com",
+      projectId: "history-fdbea",
+      storageBucket: "history-fdbea.firebasestorage.app",
+      messagingSenderId: "80227372552",
+      appId: "1:80227372552:web:ae752196475fcb749d8bbd",
+      measurementId: "G-VHXP17LB64"
+    };
+
+    const LESSONS = [{"id": 1, "title": "الدرس الأول: أحوال مصر بعد خروج الحملة الفرنسية وبروز شخصية محمد علي", "period": "1801م – 1805م", "summary": "بعد خروج الحملة الفرنسية عام 1801م، دخلت مصر في فترة فراغ سياسي وصراع شرس بين 3 قوى: العثمانيين، والمماليك، والإنجليز، بينما كانت هناك قوة رابعة صاعدة هي الشعب المصري بزعامة العلماء والأعيان.", "points": ["القوى المتصارعة: السلطان العثماني (يريد استعادة حكم مصر والتخلص من المماليك)، المماليك (استعانوا بالإنجليز طمعاً في الحكم)، الإنجليز (أرادوا تأمين طريقهم للهند فماطلوا في الرحيل حتى صلح أميان 1802م).", "صلح أميان (مارس 1802م): أدى لرحيل القوات البريطانية في مارس 1803م، فتجدد الصراع بين المماليك والعثمانيين ونجح المماليك في احتلال المنيا وسيطروا على الملاحة في النيل.", "ثورة الشعب المصري (مارس 1804م): بسبب فرض البرديسي (المملوكي) الضرائب الباهظة. هنا ظهر ذكاء محمد علي؛ فانحاز للشعب، وأوصى جنوده باحترام المصريين، وهاجم مراكز المماليك فهربوا للصعيد، ثم اقترح تعيين خورشيد باشا والياً ليظهر بمظهر غير الطامع في الحكم.", "تولية محمد علي (13 مايو 1805م): كره المصريون خورشيد باشا بسبب فرض الضرائب واستقدامه فرق «الدولاه» (المتهورين). اجتمع زعماء الشعب بدار المحكمة (بيت القاضي) وقرروا عزل خورشيد وتعيين محمد علي بشروط: أن يحكم بالعدل وألا يبرم أمراً إلا بمشورتهم (أول صك اجتماعي في تاريخ مصر الحديث)."], "exam_keys": ["أول صك اجتماعي في مصر والشرق الأوسط = اجتماع دار المحكمة 13 مايو 1805م.", "موقف إنجلترا من المماليك كان متقلباً (مصلحي)؛ تركتهم لما استعادت فرنسا علاقتها بالسلطان العثماني.", "ذكاء محمد علي السياسي ظهر في: انحيازه للشعب 1804م + اقتراح تعيين خورشيد باشا."]}, {"id": 2, "title": "الدرس الثاني: توطيد سلطة محمد علي في مصر", "period": "1805م – 1811م", "summary": "لم يستقر الحكم لمحمد علي بسهولة، بل واجه 4 تحديات كبرى وتخلص منها بذكاء ودهاء سياسي وعسكري لينفرد تماماً بحكم مصر.", "points": ["التحالف المملوكي الإنجليزي ومحولة نقل محمد علي (1806م): ضغطت إنجلترا على السلطان لإصدار فرمان بنقل محمد علي إلى ولاية سالونيك وتعيين محمد بك الألفي أو أي والٍ آخر، لكن الزعامة الشعبية تمسكت بمحمد علي فثبته السلطان.", "حملة فريزر (مارس 1807م): استغلت إنجلترا تدهور علاقتها بالسلطان وأرسلت حملة لخلع محمد علي وتعيين الألفي (الذي كان قد مات قبل الحملة بشهرين). تصدى أهالي رشيد والحماد للحملة ببسالة، وعاد محمد علي من الصعيد وحاصر الإسكندرية فاضطر فريزر للصلح والجلاء.", "التخلص من الزعامة الشعبية (عمر مكرم 1809م): استغل محمد علي انقسام القيادات الشعبية حول مكانة عمر مكرم، والأزمة الاقتصادية (انخفاض فيضان النيل أغسطس 1808م)، ففرض ضرائب ورفض عمر مكرم التباحث معه، فعزله محمد علي من نقابة الأشراف ونفاه إلى دمياط وعيّن محمد السادات أداة طيعة في يده.", "التخلص من المماليك (مذبحة القلعة مارس 1811م): أغراهم بترك الصعيد والإقامة في القاهرة ليكونوا تحت عينه، ثم دعاهم لحفل خروج الجيش بقيادة ابنه طوسون للحجاز، وأغلق الأبواب وقضى عليهم تماماً فانفرد بحكم مصر."], "exam_keys": ["فشلت حملة فريزر بفضل المقاومة الشعبية في رشيد والحماد (توجيهات عمر مكرم)، ولم يواجهها محمد علي في البداية لانشغاله بالصعيد.", "الأزمة الاقتصادية 1808م كانت الفرصة الذهبية لمحمد علي لضرب الزعامة الشعبية.", "مذبحة القلعة 1811م = بداية الانفراد الفعلي بالحكم وبناء الدولة الحديثة."]}, {"id": 3, "title": "الدرس الثالث: مظاهر بناء الدولة الحديثة في عهد محمد علي", "period": "1811م – 1848م", "summary": "أعاد محمد علي صياغة مصر اقتصادياً واجتماعياً وإدارياً وتعليمياً وعسكرياً بناءً على «نظام الاحتكار» ليجعل مصر دولة قوية تنافس في السوق العالمية.", "points": ["نظام الاحتكار في الاقتصاد: الدولة هي المزارع والصانع والتاجر الوحيد؛ تحدد نوع الغلات، وتشتريها، وتبيعها، وتمد الفلاحين بالبذور والمواشي، وتحتكر تجارة الواردات (الدولة القوية هي التي تزيد صادراتها على وارداتها).", "الزراعة والصناعة والنقل: ألغى نظام الالتزام وصادر أراضي المماليك، وأنشأ القناطر الخيرية وحفر ترعة المحمودية وأدخل القطن والتوت. أنشأ مصانع حكومية وأجبر مشايخ الحارات على جمع الصبية للعمل. طهر البحر الأحمر من القرصنة ففضلت شركة الهند الشرقية الإنجليزية المرور بمصر.", "البناء الاجتماعي: اختفت قوى (المماليك، علماء الأزهر، كبار التجار مثل أحمد المحروقي) وظهرت قوى جديدة (أسرة محمد علي، الأعيان، عمال الصناعة، والبدو كقوة مستقرة بعد منحهم أراضي).", "التعليم والثقافة: ارتبط التعليم بأهداف اقتصادية وعسكرية؛ فأرسل بعثات (منهم رفاعة الطهطاوي الذي أنشأ مدرسة الألسن)، وأنشأ مدارس عليا وديوان المدارس 1837م، مما أدى لازدواجية الفكر والثقافة.", "الإدارة والقضاء والجيش: حكم مطلق مستنير مع دواوين استشارية (الديوان العالي، مجلس المشورة، المجلس العالي، القانون الأساسي 1837م). أنشأ جمعية الحقانية ومجلس التجارة. وبنى جيشاً نظامياً بمساعدة الكولونيل سيف (سليمان باشا الفرنساوي) ونجح تجنيد المصريين 1824م."], "exam_keys": ["القانون الأساسي 1837م = تنظيم العلاقة بين الدواوين (الوزارات السبع).", "استقرار البدو = تحولهم من قوة معطلة للتجارة إلى قوة منتجة ومستقرة اجتماعياً.", "ازدواجية الفكر والثقافة بدأت في عهد الحملة الفرنسية وتعمقت في عهد محمد علي."]}, {"id": 4, "title": "الدرس الرابع: سياسة مصر الخارجية في عهد محمد علي ومحاولات الاستقلال", "period": "1811م – 1841م", "summary": "خاض محمد علي حروباً بأمر السلطان (الجزيرة العربية واليونان) وحروباً بإرادته الخاصة (السودان والشام)، فصدمت طموحاته التوسعية الدول الأوروبية التي تكتلت ضده في معاهدة لندن 1840م.", "points": ["حروب بأمر السلطان: 1) الحروب الوهابية (1811-1819م): رفعت مكانة محمد علي من تابع إلى حاكم مستقل وأعطته وجوداً عسكرياً وسياسياً في الجزيرة العربية. 2) حرب اليونان/المورة (1821-1828م): رغم تحطم الأسطول في نفارين، كسبت مصر جزيرة كريت وارتفع شأن مصر دولياً بتفاوض الدول الأوروبية مع محمد علي مباشرة.", "حروب بإرادته: 1) ضم السودان (1820-1822م): لتحقيق المجال الحيوي الجنوبي ومطاردة المماليك واكتشاف منابع النيل وتجنيد السودانيين، فوحد السودان وبنى الخرطوم وأدخل محاصيل جديدة. 2) حروب الشام (1831-1839م): لتأمين الحدود الشمالية الشرقية؛ هزم العثمانيين ووصل للأناضول فعُقد صلح كوتاهية 1833م.", "معاهدة بلطة ليمان (1838م) وتسوية لندن (1840م): تحالفت إنجلترا مع السلطان لإلغاء نظام الاحتكار (بلطة ليمان)، ولما انتصر محمد علي في موقعة نزيب (1839م) تدخلت أوروبا (عدا فرنسا) وفرضت معاهدة لندن 1840م لتقليص نفوذه وإعادته لمصر فقط.", "فرمانا فبراير ويونيو 1841م: جعلا حكم مصر وراثياً في أكبر أبناء محمد علي، مع تقييد الجيش بـ 18 ألف جندي، وسك العملة باسم السلطان، ودفع ربع الإيرادات للسلطان."], "exam_keys": ["بداية فكرة الانفصال عن الدولة العثمانية تبلورت في حروب الجزيرة العربية، ونمت بقوة بعد حرب اليونان.", "صلح كوتاهية 1833م كان هدنة مؤقتة، بينما معاهدة لندن 1840م أعادت مصر لحدودها وقضت على الرابطة العربية.", "الفرنسين تخلوا عن محمد علي في 1840م بعد أن حرضوه في البداية."]}, {"id": 5, "title": "الدرس الخامس: أحوال مصر في عصر خلفاء محمد علي", "period": "1848م – 1879م", "summary": "بسقوط نظام الاحتكار وتطبيق معاهدة بلطة ليمان، فُتحت أسواق مصر أمام المنتجات الأوروبية، وتدهورت الصناعة والتجارة، وبدأت أزمة الديون والتدخل الأجنبي خاصة في عهد سعيد وإسماعيل.", "points": ["أثر سقوط الاحتكار على الاقتصاد: توسع الفلاحون في ملكية الأرض (وصدر قانون المقابلة 1871م في عهد إسماعيل لجمع الأموال مقابل امتلاك الأرض ودفع نصف الضريبة). انتعش القطن بسبب الحرب الأهلية الأمريكية. تدهورت الصناعات الحرفية وأُغلقت مصانع الدولة. سيطر الأجانب على التجارة.", "النقل والمواصلات وقناة السويس: أُنشئ أول خط سكة حديد (القاهرة-الإسكندرية)، ومنح سعيد باشا امتياز حفر قناة السويس لـ فرديناند ديليسبس بشروط مجحفة جداً لمصر (تقديم 4/5 العمال، التنازل عن الأراضي، حصول مصر على 15% فقط من الأرباح).", "الأحوال الاجتماعية والتعليمية: تدهور طوائف الحرف وتعاظم دور الأعيان وملاك الأراضي. تدهور التعليم في عهد عباس وسعيد وأُغلق ديوان المدارس، لكنه انتعش بشدة في عهد إسماعيل (تعليم البنات، دار العلوم، الجمعية الجغرافية، دار الكتب، الصحف).", "السلطة التنفيذية والقضائية: تقلصت الدواوين في عهد عباس وسعيد لـ 4 دواوين فقط، وأنشأ إسماعيل مجلس شورى النواب 1866م (كان استشارياً وليس دستورياً حقيقياً) والمحاكم المختلطة 1875م لتوحيد القضاء القنصلي."], "exam_keys": ["رفض محمد علي مشروع قناة السويس قائلاً: «لا أريد بسفوراً في مصر» (خوفاً من التدخل الأجنبي)، بينما وافق سعيد باشا.", "قانون المقابلة 1871م أدى لاستقرار الفلاحين وزيادة الإنتاج الزراعي، لكنه صدر أصلاً لحل أزمة الديون.", "مجلس شورى النواب 1866م كان منحة من الحاكم وليس بناءً على مطالب شعبية، واقتصر على الأعيان."]}, {"id": 6, "title": "الدرس السادس: إسماعيل ومشروع استقلال مصر", "period": "1863م – 1879م", "summary": "سعى الخديو إسماعيل للتخلص من قيود فرماني 1841م عبر المال والهدايا للسلطان العثماني، ونجح في توسيع نفوذ مصر في شرق إفريقيا، لكن ذلك أثار غضب أوروبا فاستغلت أزمة الديون لعزله.", "points": ["الفرمانات السلطانية للاستقلال: 1) فرمان مايو 1866م: جعل الوراثة في أكبر أبناء إسماعيل، وزيادة الجيش لـ 30 ألفاً، وحق ضرب النقود. 2) فرمان يونيو 1867م: منح إسماعيل لقب «خديو» ومنحه حق عقد معاهدات خاصة بالبريد والجمارك. 3) فرمان سبتمبر 1872م: حق الاستدانة دون إذن السلطان. 4) الفرمان الشامل يونيو 1873م: استقلال كامل عدا (التمثيل الدبلوماسي، المعاهدات السياسية، صناعة المدرعات، دفع الجزية).", "التوسع المصري في القرن الإفريقي: سيطر إسماعيل على ساحل البحر الأحمر والصومال وإريتريا، فاصطدم بالحبشة وخسر في حرب 1875م (كلف الخزينة 3 ملايين جنيه)، مما نبه الدول الأوروبية لخطر عودة قوة محمد علي.", "الدور الحضاري في القرن الإفريقي: لم يكن توسع إسماعيل استعمارياً؛ بل بنى مساجد وكنائس ومستشفيات، ومهد الطرق، ووفر المياه العذبة، وعلم الأهالي الزراعة والحرف، وحقق السلام الاجتماعي بدفع الديات لحقن الدماء.", "نهاية عهد إسماعيل: ربطت أوروبا بين توسعاته الإفريقية وأزمة الديون، فتدخلت في شؤون مصر المالية وانتهى الأمر بضغط إنجلترا وفرنسا على السلطان لعزل إسماعيل وتولية ابنه توفيق عام 1879م."], "exam_keys": ["اعتمد محمد علي في محاولات استقلاله على القوة العسكرية، بينما اعتمد إسماعيل على الطرق الدبلوماسية والمالية (الهدايا والاستدانة).", "عام 1875م هو عام «المفصل التاريخي» في عهد إسماعيل: شهد هزيمة الحبشة + بداية التدخل الأجنبي الفعلي (بعثة كيف).", "أخطر فرمان على الاقتصاد المصري كان فرمان 1872م لأنه فتح باب الاستدانة دون قيود."]}];
+    const QUESTIONS = [{"id": 1, "level": "سهل", "lesson": 1, "q": "خرجت الحملة الفرنسية من مصر عام:", "opts": ["1798م", "1801م", "1805م", "1807م"], "ans": 1, "exp": "خرجت الحملة الفرنسية من مصر في سبتمبر 1801م، وبدأ بعدها صراع القوى على الحكم."}, {"id": 2, "level": "سهل", "lesson": 1, "q": "تم توقيع صلح أميان بين فرنسا وإنجلترا في مارس عام:", "opts": ["1801م", "1802م", "1803م", "1804م"], "ans": 1, "exp": "عُقد صلح أميان في مارس 1802م وبمقتضاه رحلت القوات الإنجليزية عن مصر في مارس 1803م."}, {"id": 3, "level": "سهل", "lesson": 1, "q": "اندلعت ثورة الشعب المصري في مارس 1804م ضد:", "opts": ["خورشيد باشا", "خسرو باشا", "المماليك (البرديسي)", "الإنجليز"], "ans": 2, "exp": "ثارت الجماهير في مارس 1804م بسبب فرض المماليك بزعامة البرديسي ضرائب باهظة."}, {"id": 4, "level": "سهل", "lesson": 1, "q": "اقترح محمد علي تعيين والٍ عثماني على مصر عام 1804م ليظهر بمظهر غير الطامع في الحكم، وهو:", "opts": ["خسرو باشا", "خورشيد باشا", "طاهر باشا", "أحمد باشا"], "ans": 1, "exp": "اقترح محمد علي تعيين خورشيد باشا محافظ الإسكندرية والياً على مصر."}, {"id": 5, "level": "سهل", "lesson": 1, "q": "اجتمع زعماء الشعب المصري في 13 مايو 1805م وقرروا تولية محمد علي في:", "opts": ["الأزهر الشريف", "دار المحكمة (بيت القاضي)", "القلعة", "قصر عابدين"], "ans": 1, "exp": "اجتمع العلماء ونقباء الطوائف في دار المحكمة (بيت القاضي) وقرروا عزل خورشيد وتولية محمد علي."}, {"id": 6, "level": "سهل", "lesson": 1, "q": "الفرق العسكرية المتهورة التي استقدمها خورشيد باشا وأثارت غضب المصريين عُرفت بـ:", "opts": ["الأرناؤوط", "الألبان", "الدولاه", "الإنكشارية"], "ans": 2, "exp": "استقدم خورشيد باشا فرق الدولاه (المتهورين) الذين عاثوا في الأرض فساداً ونهباً."}, {"id": 7, "level": "سهل", "lesson": 2, "q": "حاولت إنجلترا عام 1806م إقناع السلطان العثماني بنقل محمد علي إلى ولاية:", "opts": ["جدة", "سالونيك", "الشام", "كريت"], "ans": 1, "exp": "صدر فرمان عام 1806م بنقل محمد علي إلى ولاية سالونيك في مقدونيا، لكن الزعامة الشعبية تمسكت به."}, {"id": 8, "level": "سهل", "lesson": 2, "q": "أرسلت إنجلترا حملة عسكرية لاحتلال مصر وخلع محمد علي عام 1807م بقيادة:", "opts": ["نلسون", "فريزر", "سيدني سميث", "كرومر"], "ans": 1, "exp": "وصلت حملة فريزر في مارس 1807م لخلع محمد علي وتعيين محمد بك الألفي."}, {"id": 9, "level": "سهل", "lesson": 2, "q": "تصدى أهالي مدينتين ببسالة لحملة فريزر عام 1807م وهما:", "opts": ["الإسكندرية ودمياط", "رشيد والحماد", "القاهرة والجيزة", "السويس وبورسعيد"], "ans": 1, "exp": "نجح أهالي رشيد والحماد بقيادة وتوجيه عمر مكرم في هزيمة القوات الإنجليزية."}, {"id": 10, "level": "سهل", "lesson": 2, "q": "تم نفي السيد عمر مكرم عام 1809م إلى مدينة:", "opts": ["رشيد", "الإسكندرية", "دمياط", "أسيوط"], "ans": 2, "exp": "عزل محمد علي عمر مكرم من نقابة الأشراف ونفاه إلى دمياط عام 1809م."}, {"id": 11, "level": "سهل", "lesson": 2, "q": "تخلص محمد علي من المماليك نهائياً في مذبحة القلعة في مارس عام:", "opts": ["1809م", "1810م", "1811م", "1815م"], "ans": 2, "exp": "وقعت مذبحة القلعة في مارس 1811م أثناء الاحتفال بخروج الجيش المصري بقيادة طوسون إلى الحجاز."}, {"id": 12, "level": "سهل", "lesson": 2, "q": "الشخصية التي عينها محمد علي نقيباً للأشراف بدلاً من عمر مكرم هي:", "opts": ["عبد الله الشرقاوي", "محمد السادات", "الشيخ المحروقي", "حسن كريت"], "ans": 1, "exp": "عيّن محمد علي الشيخ محمد السادات الذي كان أداة طيعة في يده."}, {"id": 13, "level": "سهل", "lesson": 3, "q": "النظام الاقتصادي الذي طبقه محمد علي في الزراعة والصناعة والتجارة هو نظام:", "opts": ["الالتزام", "الاحتكار", "الإقطاع", "السوق الحر"], "ans": 1, "exp": "طبق محمد علي نظام الاحتكار لتشرف الدولة على الاقتصاد وتضمن الدخول في سوق التجارة الدولية منافساً."}, {"id": 14, "level": "سهل", "lesson": 3, "q": "أنشأ محمد علي مشروعاً ضخماً للري حول أراضي الوجه البحري إلى الري الدائم وهو:", "opts": ["خزان أسوان", "القناطر الخيرية", "السد العالي", "قناطر إسنا"], "ans": 1, "exp": "أنشأ محمد علي القناطر الخيرية وحفر ترعة المحمودية لتطوير الري."}, {"id": 15, "level": "سهل", "lesson": 3, "q": "أنشأ محمد علي أول مدرسة للترجمة (مدرسة الألسن) عام 1836م باقتراح من:", "opts": ["علي مبارك", "رفاعة الطهطاوي", "حسن العطار", "سليمان باشا"], "ans": 1, "exp": "اقترح رفاعة رافع الطهطاوي إنشاء مدرسة الألسن لتدريس اللغات الأوروبية والترجمة."}, {"id": 16, "level": "سهل", "lesson": 3, "q": "استعان محمد علي لتدريب الجيش المصري وتأسيس المدرسة الحربية في أسوان بالضابط الفرنسي:", "opts": ["كليبر", "مينو", "الكولونيل سيف", "ديليسبس"], "ans": 2, "exp": "استعان بالكولونيل سيف (سليمان باشا الفرنساوي) الذي أعد الضباط في مدرسة أسوان الحربية."}, {"id": 17, "level": "سهل", "lesson": 3, "q": "أصدر محمد علي عام 1837م لائحة لتنظيم العلاقة بين الدواوين الحكومية عُرفت باسم:", "opts": ["قانون المقابلة", "القانون الأساسي", "اللائحة السعيدية", "فرمان 1841م"], "ans": 1, "exp": "صدر القانون الأساسي (السياسنامة) عام 1837م وحدد 7 دواوين حكومية."}, {"id": 18, "level": "سهل", "lesson": 3, "q": "الطبقة الاجتماعية التي تحولت في عهد محمد علي من قوة معطلة للتجارة إلى قوة مستقرة هي:", "opts": ["المماليك", "البدو", "علماء الأزهر", "كبار التجار"], "ans": 1, "exp": "منح محمد علي زعماء البدو أراضي واسعة (أبعاديات) فاستقروا ودخلوا في الحياة المدنية."}, {"id": 19, "level": "سهل", "lesson": 3, "q": "الهيئة القضائية التي أنشأها محمد علي لمحاكمة كبار الموظفين عام 1842م هي:", "opts": ["مجلس التجارة", "جمعية الحقانية", "المحاكم المختلطة", "الديوان العالي"], "ans": 1, "exp": "أنشأ محمد علي جمعية الحقانية عام 1842م لمحاكمة كبار الموظفين وكانت بمثابة محكمة جنايات وجنح."}, {"id": 20, "level": "سهل", "lesson": 4, "q": "أول حرب خاضها محمد علي بأمر من السلطان العثماني كانت في:", "opts": ["السودان", "اليونان", "الجزيرة العربية", "الشام"], "ans": 2, "exp": "بدأت الحروب الوهابية في الجزيرة العربية عام 1811م بناءً على طلب السلطان العثماني."}, {"id": 21, "level": "سهل", "lesson": 4, "q": "تحطم الأسطول المصري عام 1827م خلال حرب اليونان في معركة:", "opts": ["نزيب", "نفارين", "أبي قير البحرية", "عكا"], "ans": 1, "exp": "تحطم الأسطول المصري في معركة نفارين البحرية عام 1827م أمام أساطيل أوروبا."}, {"id": 22, "level": "سهل", "lesson": 4, "q": "المدينة التي أسسها محمد علي لتكون عاصمة للسودان عام 1830م هي:", "opts": ["أم درمان", "كسلا", "الخرطوم", "فاشودة"], "ans": 2, "exp": "بنى محمد علي مدناً جديدة في السودان أبرزها الخرطوم التي أصبحت العاصمة."}, {"id": 23, "level": "سهل", "lesson": 4, "q": "المعاهدة التجارية التي عقدتها إنجلترا مع السلطان العثماني عام 1838م لإلغاء نظام الاحتكار هي:", "opts": ["معاهدة لندن", "معاهدة بلطة ليمان", "صلح أميان", "صلح كوتاهية"], "ans": 1, "exp": "عُقدت معاهدة بلطة ليمان التجارية في أغسطس 1838م لإلغاء نظام الاحتكار."}, {"id": 24, "level": "سهل", "lesson": 4, "q": "الموقعة التي انتصر فيها الجيش المصري على الجيش العثماني عام 1839م قرب الحدود السورية التركية هي:", "opts": ["نفارين", "نزيب (نصيبين)", "حمص", "قونية"], "ans": 1, "exp": "انتصر إبراهيم باشا على العثمانيين في موقعة نزيب (نصيبين) في يونيو 1839م."}, {"id": 25, "level": "سهل", "lesson": 4, "q": "الدولة الأوروبية الكبرى التي لم توقع على معاهدة لندن عام 1840م هي:", "opts": ["إنجلترا", "روسيا", "فرنسا", "النمسا"], "ans": 2, "exp": "عُقدت معاهدة لندن من وراء ظهر فرنسا بسبب التنافس الاستعماري التقليدي بينها وبين إنجلترا."}, {"id": 26, "level": "سهل", "lesson": 4, "q": "بموجب فرماني 1841م، تم تحديد عدد الجيش المصري وقت السلم بألا يزيد على:", "opts": ["10 آلاف جندي", "18 ألف جندي", "30 ألف جندي", "50 ألف جندي"], "ans": 1, "exp": "قيد فرمان 1841م عدد الجيش المصري بـ 18 ألف جندي فقط."}, {"id": 27, "level": "سهل", "lesson": 5, "q": "الوالي الذي منح فرديناند ديليسبس امتياز حفر قناة السويس هو:", "opts": ["محمد علي", "عباس الأول", "سعيد باشا", "الخديو إسماعيل"], "ans": 2, "exp": "منح سعيد باشا امتياز حفر قناة السويس لصديقه الفرنسي ديليسبس عام 1854م و1856م."}, {"id": 28, "level": "سهل", "lesson": 5, "q": "القانون الذي أصدره إسماعيل عام 1871م لمنح الفلاح ملكية الأرض مقابل دفع ستة أمثال الضريبة هو:", "opts": ["القانون الأساسي", "قانون المقابلة", "اللائحة السعيدية", "قانون التصفية"], "ans": 1, "exp": "صدر قانون المقابلة في أغسطس 1871م لجمع أكبر قدر من الأموال لمواجهة الديون."}, {"id": 29, "level": "سهل", "lesson": 5, "q": "أُنشئ مجلس شورى النواب في عهد الخديو إسماعيل عام:", "opts": ["1863م", "1866م", "1875م", "1879م"], "ans": 1, "exp": "أنشأ الخديو إسماعيل مجلس شورى النواب عام 1866م ليكون واجهة تضفي رونقاً على الحكم."}, {"id": 30, "level": "سهل", "lesson": 5, "q": "المحاكم التي أنشأها إسماعيل عام 1875م للحد من مساوئ المحاكم القنصلية هي:", "opts": ["المحاكم الأهلية", "المحاكم المختلطة", "جمعية الحقانية", "مجالس الأقاليم"], "ans": 1, "exp": "أُنشئت المحاكم المختلطة عام 1875م للفصل في القضايا بين المصريين والأجانب."}, {"id": 31, "level": "سهل", "lesson": 5, "q": "توقفت البعثات التعليمية وأُغلق ديوان المدارس في عهد:", "opts": ["محمد علي وإبراهيم", "عباس وسعيد", "سعيد وإسماعيل", "إسماعيل وتوفيق"], "ans": 1, "exp": "تدهور التعليم في عهد عباس وسعيد وأُغلق ديوان المدارس وشُجعت المدارس الأجنبية."}, {"id": 32, "level": "سهل", "lesson": 6, "q": "حصل إسماعيل على لقب «خديو» بمقتضى فرمان عام:", "opts": ["1866م", "1867م", "1872م", "1873م"], "ans": 1, "exp": "منح فرمان يونيو 1867م إسماعيل لقب خديو بدلاً من والٍ."}, {"id": 33, "level": "سهل", "lesson": 6, "q": "الفرمان الذي منح إسماعيل حق الاستدانة من الخارج دون الرجوع للسلطان العثماني هو فرمان:", "opts": ["مايو 1866م", "يونيو 1867م", "سبتمبر 1872م", "يونيو 1873م"], "ans": 2, "exp": "منح فرمان سبتمبر 1872م إسماعيل حق الاستدانة من الخارج دون إذن السلطان."}, {"id": 34, "level": "سهل", "lesson": 6, "q": "أُطلق اسم «الفرمان الشامل» على الفرمان الصادر في يونيو عام:", "opts": ["1866م", "1867م", "1872م", "1873م"], "ans": 3, "exp": "صدر الفرمان الشامل في يونيو 1873م ومنح مصر استقلالاً كاملاً إلا في أربعة قيود."}, {"id": 35, "level": "سهل", "lesson": 6, "q": "اصطدمت توسعات الخديو إسماعيل في شرق إفريقيا عام 1875م بدولة:", "opts": ["السودان", "الحبشة (إثيوبيا)", "أوغندا", "كينيا"], "ans": 1, "exp": "خاضت مصر حرباً ضد الحبشة عام 1875م وانتهت بهزيمة الجيش المصري وخسارة 3 ملايين جنيه."}, {"id": 36, "level": "متوسط", "lesson": 1, "q": "كان السبب الرئيسي في تباطؤ إنجلترا في الخروج من مصر بعد رحيل الفرنسيين عام 1801م هو:", "opts": ["رغبتها في مساعدة المماليك", "تأمين طريق مواصلاتها إلى الهند", "حماية السلطان العثماني", "خوفها من محمد علي"], "ans": 1, "exp": "طمع الإنجليز في احتلال بعض المواقع المهمة على البحرين الأحمر والمتوسط لتأمين طريقهم للهند."}, {"id": 37, "level": "متوسط", "lesson": 1, "q": "تخلّت إنجلترا عن مساندة المماليك ونصحتهم بالخضوع للسلطان العثماني بسبب:", "opts": ["ضعف المماليك العسكري", "استعادة فرنسا علاقتها الودية بالسلطان العثماني", "توقيع صلح أميان", "تولية محمد علي الحكم"], "ans": 1, "exp": "خشيت إنجلترا أن تؤثر مساندتها للمماليك على علاقتها بالسلطان بعد تقارب فرنسا معه."}, {"id": 38, "level": "متوسط", "lesson": 1, "q": "يدل اقتراح محمد علي تعيين خورشيد باشا والياً على مصر عام 1804م على:", "opts": ["خوفه من السلطان العثماني", "ضعف قواته العسكرية", "ذكائه السياسي وكسبه ثقة الشعب", "تحالفه السري مع المماليك"], "ans": 2, "exp": "أراد محمد علي أن يظهر أمام الشعب المصري بمظهر الزاهد غير الطامع في السلطة."}, {"id": 39, "level": "متوسط", "lesson": 1, "q": "يُعد اجتماع دار المحكمة في 13 مايو 1805م نقطة تحول تاريخية لأنه:", "opts": ["أنهى الوجود العثماني في مصر", "مثل أول اختيار شعبي لحاكم بشروط محددة", "قضى على المماليك نهائياً", "أجبر إنجلترا على الرحيل"], "ans": 1, "exp": "لأول مرة يُعزل والٍ ويُعيّن آخر بإرادة الشعب وبشروط تقيد سلطته (أول صك اجتماعي)."}, {"id": 40, "level": "متوسط", "lesson": 2, "q": "السبب الحقيقي وراء إرسال إنجلترا لحملة فريزر عام 1807م هو:", "opts": ["مقتل محمد بك الألفي", "تدهور علاقة إنجلترا بالسلطان العثماني وتثبيت محمد علي", "تحالف محمد علي مع فرنسا", "إغلاق البحر الأحمر أمام التجارة"], "ans": 1, "exp": "انتهزت إنجلترا تدهور علاقتها بالسلطان بعد فشله في نقل محمد علي عام 1806م فأرسلت الحملة."}, {"id": 41, "level": "متوسط", "lesson": 2, "q": "فشلت حملة فريزر في تحقيق أهدافها السياسية قبل أن تصل إلى رشيد بسبب:", "opts": ["قوة الأسطول المصري", "وفاة حليفهم محمد بك الألفي قبل الحملة بشهرين", "تدخل فرنسا لصالح مصر", "حصار محمد علي للإسكندرية"], "ans": 1, "exp": "كانت الحملة تعوّل على مساندة الألفي بك، لكنه مات قبل وصولها بشهرين ولم تعلم بريطانيا بذلك."}, {"id": 42, "level": "متوسط", "lesson": 2, "q": "الأزمة التي استغلها محمد علي للتخلص من قيود الزعامة الشعبية عام 1808م كانت أزمة:", "opts": ["سياسية مع السلطان", "عسكرية مع المماليك", "اقتصادية (انخفاض فيضان النيل)", "دبلوماسية مع فرنسا"], "ans": 2, "exp": "استغل محمد علي أزمة انخفاض النيل في أغسطس 1808م لإصدار قرارات ملكية وضرائب وأحرج عمر مكرم."}, {"id": 43, "level": "متوسط", "lesson": 2, "q": "لجأ محمد علي لإغراء المماليك بالإقامة في القاهرة قبل مذبحة القلعة بهدف:", "opts": ["الاستفادة من خبرتهم العسكرية", "تأمين وجودهم تحت بصره ورقابته", "إرضاء السلطان العثماني", "مشاركتهم في إدارة الدواوين"], "ans": 1, "exp": "أراد محمد علي أن يبعدهم عن الصعيد ويجعلهم تحت بصره في القاهرة ليأمن مكرهم."}, {"id": 44, "level": "متوسط", "lesson": 3, "q": "تهدف سياسة الاحتكار التي طبقها محمد علي في مجال التجارة الخارجية إلى:", "opts": ["زيادة الواردات الأوروبية", "تحقيق فائض في الميزان التجاري بزيادة الصادرات", "إلغاء الجمارك على السلع الأجنبية", "تشجيع التجار المصريين على الاستيراد"], "ans": 1, "exp": "كان محمد علي يرى أن الدولة القوية هي التي تزيد صادراتها على وارداتها."}, {"id": 45, "level": "متوسط", "lesson": 3, "q": "أدى تطهير محمد علي للبحر الأحمر من القرصنة إلى:", "opts": ["تراجع تجارة الإسكندرية", "تفضيل شركة الهند الشرقية الإنجليزية المرور بمصر بدلاً من رأس الرجاء الصالح", "إغلاق ميناء السويس", "تحالف القراصنة مع المماليك"], "ans": 1, "exp": "أحيا ذلك طريق التجارة عبر مصر ففضلت شركة الهند الشرقية الإنجليزية المرور بالبحر الأحمر."}, {"id": 46, "level": "متوسط", "lesson": 3, "q": "تدهورت طبقة التجار المصريين مثل أحمد المحروقي في عهد محمد علي نتيجة:", "opts": ["حملة فريزر", "احتكار الحكومة للتجارة الداخلية والخارجية", "فرض ضريبة الدخولية", "إلغاء نظام الالتزام"], "ans": 1, "exp": "اختفت شخصيات تجارية كبيرة لأن الدولة أصبحت هي التاجر الوحيد في البلاد."}, {"id": 47, "level": "متوسط", "lesson": 3, "q": "جاءت فكرة «ازدواجية الفكر والثقافة» في عهد محمد علي نتيجة:", "opts": ["إغلاق الأزهر الشريف", "إنشاء مدارس مدنية حديثة بجانب التعليم الديني الأزهري", "منع البعثات التعليمية", "إلغاء اللغة العربية"], "ans": 1, "exp": "كانت المدارس الحديثة ذات طابع مدني تختلف عن الثقافة الدينية للأزهر، فعمّقت الازدواجية الثقافية."}, {"id": 48, "level": "متوسط", "lesson": 3, "q": "أجبر محمد علي مشايخ الحارات على جمع الصبية للعمل في المصانع الحكومية، مما جعلها بمثابة:", "opts": ["مراكز للتجنيد", "مدارس صناعية", "سجون للخارجين على القانون", "نقابات عمالية"], "ans": 1, "exp": "أصبحت المصانع الحكومية بمثابة مدارس صناعية لتوفير الأيدي العاملة الماهرة."}, {"id": 49, "level": "متوسط", "lesson": 3, "q": "تجنب محمد علي في البداية تجنيد المصريين في الجيش بسبب:", "opts": ["ضعفهم البدني", "حاجته إليهم في الزراعة وخشيته من ثورتهم", "رفض السلطان العثماني", "اعتماده الكامل على المماليك"], "ans": 1, "exp": "ابتعد عن تجنيد المصريين في البداية لاحتياجه إليهم في الزراعة وتجنباً لاحتمال ثورتهم عليه."}, {"id": 50, "level": "متوسط", "lesson": 3, "q": "السبب الرئيسي في فشل تجربة تجنيد السودانيين عام 1820م هو:", "opts": ["تمردهم على الأوامر", "موت معظمهم لعدم ملاءمة الجو", "تدخل الدول الأوروبية", "رفض الكولونيل سيف تدريبهم"], "ans": 1, "exp": "مات معظم السودانيين لعدم ملاءمة المناخ في مصر، فاتجه محمد علي لتجنيد المصريين عام 1824م ونجحت التجربة."}, {"id": 51, "level": "متوسط", "lesson": 4, "q": "النتيجة السياسية الأهم لحروب محمد علي في اليونان (1821-1828م) لصالح مصر هي:", "opts": ["تدمير الأسطول العثماني", "تفاوض الدول الأوروبية مع محمد علي مباشرة مما رفع مكانة مصر دولياً", "ضم بلاد الشام", "الاستقلال التام عن السلطان"], "ans": 1, "exp": "تفاوضت الدول الأوروبية مع محمد علي مباشرة لإنهاء الحرب دون الرجوع للسلطان مما نمّى فكرة الانفصال."}, {"id": 52, "level": "متوسط", "lesson": 4, "q": "تتشابه دوافع محمد علي لضم السودان والتوسع في الشام في:", "opts": ["تنفيذ أوامر السلطان العثماني", "تحقيق المجال الحيوي والأمن القومي لمصر", "القضاء على الحركة الوهابية", "مطاردة بقايا المماليك"], "ans": 1, "exp": "السودان يمثل المجال الحيوي الجنوبي والشام يمثل المجال الحيوي الشمالي الشرقي لمصر."}, {"id": 53, "level": "متوسط", "lesson": 4, "q": "كانت المعاهدة السرية التي عقدها السلطان العثماني مع روسيا في يوليو 1833م دليلاً على:", "opts": ["رضا السلطان بصلح كوتاهية", "اعتبار السلطان صلح كوتاهية هدنة مؤقتة للاستعداد لمواجهة محمد علي", "تحالف روسيا مع محمد علي", "انسحاب إنجلترا من المشهد"], "ans": 1, "exp": "كانت معاهدة دفاعية هجومية سرية ضد محمد علي تثبت أن السلطان لم يقبل بصلح كوتاهية كحل نهائي."}, {"id": 54, "level": "متوسط", "lesson": 4, "q": "رفض محمد علي تنفيذ معاهدة بلطة ليمان 1838م لأنها:", "opts": ["تقيد عدد الجيش المصري", "تهدم نظام الاحتكار وتضر بالإنتاج الصناعي المصري", "تفرض عليه دفع جزية سنوية", "تمنعه من حكم السودان"], "ans": 1, "exp": "إلغاء الاحتكار يعني فتح الأسواق المصرية للمنتجات الأوروبية مما يعجز الصناعة المصرية عن المنافسة."}, {"id": 55, "level": "متوسط", "lesson": 4, "q": "السبب الرئيسي في تكتل الدول الأوروبية ضد محمد علي في معاهدة لندن 1840م هو:", "opts": ["مذبحة القلعة", "إخلال انتصاراته بمبدأ التوازن الدولي", "عدائه لفرنسا", "رغبتها في تحرير السودان"], "ans": 1, "exp": "رأت أوروبا أن توسعات محمد علي ونفوذه المتزايد يهدد التوازن الدولي ومصالحها الاقتصادية."}, {"id": 56, "level": "متوسط", "lesson": 4, "q": "رغم قسوة معاهدة لندن 1840م، إلا أنها منحت مصر ميزة سياسية لم تكن موجودة من قبل وهي:", "opts": ["حرية بناء السفن الحربية", "جعل حكم مصر وراثياً في أسرة محمد علي وبداية الشخصية الدولية لمصر", "إلغاء الجزية العثمانية", "الاحتفاظ ببلاد الشام"], "ans": 1, "exp": "بعد أن كانت مصر مجرد ولاية عثمانية، أصبحت لها شخصية دولية وحكم وراثي في أسرة محمد علي."}, {"id": 57, "level": "متوسط", "lesson": 5, "q": "ازدهرت زراعة القطن في مصر خلال عهد سعيد وإسماعيل بسبب:", "opts": ["إنشاء القناطر الخيرية", "الحرب الأهلية الأمريكية وحاجة مصانع إنجلترا للقطن", "تطبيق نظام الاحتكار", "إلغاء ضريبة الدخولية"], "ans": 1, "exp": "توقف تصدير القطن الأمريكي بسبب الحرب الأهلية (1861-1865م) فزاد الطلب الأوروبي على القطن المصري."}, {"id": 58, "level": "متوسط", "lesson": 5, "q": "ألغى سعيد باشا ضريبة كانت تُجبى على الحاصلات والمتاجر المتبادلة بين القرى والأسواق قدرها 12% وهي ضريبة:", "opts": ["المقابلة", "الدخولية", "الميري", "الالتزام"], "ans": 1, "exp": "أُلغيت ضريبة الدخولية في عهد سعيد باشا مما شجع حركة التجارة الداخلية نسبياً."}, {"id": 59, "level": "متوسط", "lesson": 5, "q": "تأثر الجيش المصري سلباً بعد سقوط الاحتكار، لكن سعيد باشا أدخل تعديلاً عادلاً على التجنيد وهو:", "opts": ["زيادة عدد الجيش إلى 100 ألف", "جعل التجنيد إجبارياً للجميع ولفترة قصيرة مما أقبل الناس عليه", "إلغاء التجنيد تماماً", "الاعتماد على المرتزقة الألبان"], "ans": 1, "exp": "جعل سعيد التجنيد إجبارياً للجميع ولفترة قصيرة فأحبه الناس ولم يعودوا يفرون منه."}, {"id": 60, "level": "متوسط", "lesson": 5, "q": "كان قرار محمد علي برفض حفر قناة السويس قائلاً «لا أريد بسفوراً في مصر» يعكس:", "opts": ["عجز مصر المالي", "وعيه السياسي بخطورة التدخل الأجنبي في شؤون مصر", "رفضه لتطوير التجارة العالمية", "خوفه من السلطان العثماني"], "ans": 1, "exp": "أدرك محمد علي أن القناة ستجعل مصر محط أنظار وتدخل الدول الأوروبية كما حدث في مضيق البسفور."}, {"id": 61, "level": "متوسط", "lesson": 5, "q": "ازدادت حركة التأليف والترجمة والصحافة في عهد إسماعيل نتيجة:", "opts": ["ضعف الرقابة العثمانية", "إطلاق إسماعيل حرية الصحافة في أواخر عهده لمواجهة التدخل الأجنبي", "إغلاق المدارس الأجنبية", "إنشاء المحاكم المختلطة"], "ans": 1, "exp": "سمح إسماعيل للصحف بالكتابة بحرية في أواخر عهده لتكون سلاحاً ثقافياً في مواجهة الضغط الأجنبي."}, {"id": 62, "level": "متوسط", "lesson": 5, "q": "تأسست «جمعية المعارف» عام 1868م في عهد إسماعيل بهدف:", "opts": ["الاهتمام بالأبحاث الجغرافية", "نشر الثقافة عن طريق التأليف والنشر وطبع أمهات الكتب", "محاربة الأمية في الريف", "إصدار الصحف السياسية"], "ans": 1, "exp": "اهتمت جمعية المعارف بطبع أمهات الكتب في التاريخ والفقه والأدب بالاكتتاب العام."}, {"id": 63, "level": "متوسط", "lesson": 5, "q": "تتشابه «الجمعية الخيرية الإسلامية» (1878م) مع سياسة إسماعيل الثقافية في:", "opts": ["مواجهة طغيان المدارس الأجنبية", "إرسال البعثات لأوروبا", "تأسيس دار الأوبرا", "إنشاء المحاكم المختلطة"], "ans": 0, "exp": "أُنشئت الجمعية الخيرية الإسلامية لتأسيس مدارس خاصة للبنين والبنات وإعانة الفقراء لمواجهة طغيان المدارس الأجنبية."}, {"id": 64, "level": "متوسط", "lesson": 6, "q": "اضطر إسماعيل لدفع جزية سنوية مضاعفة للسلطان (من 400 ألف إلى 750 ألف جنيه) مقابل:", "opts": ["فرمان 1867م", "فرمان مايو 1866م", "فرمان 1872م", "الفرمان الشامل 1873م"], "ans": 1, "exp": "حصل إسماعيل على فرمان مايو 1866م (الوراثة في أبنائه + جيش 30 ألف) مقابل رفع الجزية إلى 750 ألف جنيه."}, {"id": 65, "level": "متوسط", "lesson": 6, "q": "القيد الذي استمر في الفرمان الشامل 1873م وحرم مصر من التواجد السياسي الدولي المستقل هو:", "opts": ["دفع الجزية", "حظر التمثيل الدبلوماسي وعقد المعاهدات السياسية", "عدم صناعة المدرعات", "تقييد عدد الجيش"], "ans": 1, "exp": "استثنى الفرمان الشامل أربعة أمور منها: عدم حق مصر في التمثيل الدبلوماسي أو عقد معاهدات سياسية."}, {"id": 66, "level": "متوسط", "lesson": 6, "q": "تمثل الدور الاجتماعي للإدارة المصرية في القرن الإفريقي في عهد إسماعيل في:", "opts": ["فرض الضرائب على القبائل", "تشكيل مجالس صلح ودفع الديات من الخزينة المصرية لحقن الدماء", "تجنيد الأهالي إجبارياً", "بناء السكك الحديدية"], "ans": 1, "exp": "سعت الإدارة المصرية لنشر السلام الاجتماعي بين القبائل المتناحرة بدفع الديات لوقف الثأر."}, {"id": 67, "level": "متوسط", "lesson": 6, "q": "أدى استقرار الأمن وبناء المستشفيات وتوفير المياه العذبة في القرن الإفريقي عهد إسماعيل إلى:", "opts": ["استياء الأهالي", "تقديم نموذج حضاري وإنساني يختلف عن الاستعمار الأوروبي", "انسحاب إنجلترا من عدن", "انفصال السودان عن مصر"], "ans": 1, "exp": "كان الوجود المصري في شرق إفريقيا وجوداً حضارياً وتنموياً وليس استغلالياً."}, {"id": 68, "level": "متوسط", "lesson": 6, "q": "تكمن خطورة فرمان سبتمبر 1872م على مستقبل مصر في أنه:", "opts": ["قلص عدد الجيش", "أعطى إسماعيل حق الاستدانة دون قيود فأغرق مصر في الديون", "ألغى مجلس شورى النواب", "تنازل عن قناة السويس"], "ans": 1, "exp": "فتح فرمان 1872م الباب على مصراعيه أمام القروض الأجنبية التي أدت للتدخل الأجنبي والاحتلال."}, {"id": 69, "level": "متوسط", "lesson": 6, "q": "ترجع علاقة الدول الأوروبية المتوترة مع إسماعيل عام 1875م إلى:", "opts": ["بناء دار الأوبرا", "توسعاته في شرق إفريقيا التي هددت نفوذها هناك بالتزامن مع أزمة الديون", "إنشاء المحاكم المختلطة", "عزله للوزراء الأجانب"], "ans": 1, "exp": "أعادت توسعات إسماعيل في القرن الإفريقي للأذهان خطر جده محمد علي فاستغلت أوروبا الديون للتدخل."}, {"id": 70, "level": "متوسط", "lesson": 5, "q": "انكمشت الصناعات الحرفية في مصر بعد سقوط الاحتكار وتدهورت طوائف الحرف بسبب:", "opts": ["نقص المواد الخام", "عجزها عن منافسة المنتجات الأوروبية التي غمرت السوق المصرية", "هجرة الصناع للشام", "إلغاء المدارس الصناعية"], "ans": 1, "exp": "أدى فتح الأسواق المصرية أمام السلع الأوروبية الرخيصة والمتقدمة إلى كساد الصناعات المحلية."}, {"id": 71, "level": "صعب", "lesson": 1, "q": "«تتغير التحالفات السياسية بتغير المصالح».. ينطبق هذا المبدأ بدقة على موقف:", "opts": ["الزعامة الشعبية من محمد علي 1805م", "إنجلترا من المماليك بعد تقارب فرنسا والسلطان العثماني", "خورشيد باشا من فرق الدولاه", "الأزهر من الحملة الفرنسية"], "ans": 1, "exp": "ساندت إنجلترا المماليك في البداية، ثم تخلت عنهم فوراً حين استعادت فرنسا علاقتها بالسلطان العثماني."}, {"id": 72, "level": "صعب", "lesson": 1, "q": "أثبتت أحداث الفترة من 1801م إلى 1805م أن القوة التي لم تكن تتصارع على الحكم لكنها حسمت مصيره هي:", "opts": ["المماليك", "الشعب المصري (الزعامة الشعبية)", "فرق الألبان", "الحامية العثمانية"], "ans": 1, "exp": "نمت قوة الشعب المصري منذ الحملة الفرنسية وتمكنت من فرض إرادتها وتعيين محمد علي عام 1805م."}, {"id": 73, "level": "صعب", "lesson": 1, "q": "القاسم المشترك بين أسباب ثورة المصريين عام 1804م ضد البرديسي وعزلهم لخورشيد باشا عام 1805م هو:", "opts": ["التحالف مع الإنجليز", "سوء الأوضاع الاقتصادية وفرض الضرائب الباهظة", "قتل زعماء الأزهر", "إغلاق الموانئ المصرية"], "ans": 1, "exp": "في الحالتين كان العبء الضريبي وسوء الأحوال الاقتصادية الشرارة المباشرة للغضب الشعبي."}, {"id": 74, "level": "صعب", "lesson": 2, "q": "تتشابه نتائج «حملة فريزر 1807م» مع نتائج «حملة نابليون 1798م» في:", "opts": ["تحقيق أهدافها العسكرية", "إبراز دور المقاومة الشعبية المصرية في إفشال الغزو", "تحالف المماليك مع الشعب", "استمرار الاحتلال لثلاث سنوات"], "ans": 1, "exp": "في المرتين لعبت المقاومة الشعبية (الصعيد/القاهرة ضد نابليون، ورشيد والحماد ضد فريزر) دوراً حاسماً."}, {"id": 75, "level": "صعب", "lesson": 2, "q": "استفاد محمد علي من «الانتصار الشعبي في رشيد والحماد 1807م» سياسياً، لكنه تضرر منه لاحقاً لأن:", "opts": ["إنجلترا احتلت الإسكندرية", "تعاظمت مكانة عمر مكرم بين الناس مما أثار قلق محمد علي", "السلطان العثماني عزله", "المماليك سيطروا على الصعيد"], "ans": 1, "exp": "ارتفاع شأن عمر مكرم بعد دوره في رسم خطوط المقاومة جعل محمد علي يسرع بالتخلص من الزعامة الشعبية."}, {"id": 76, "level": "صعب", "lesson": 2, "q": "«فرّق تسُد».. طبق محمد علي هذه القاعدة السياسية بوضوح عند التخلص من:", "opts": ["حملة فريزر", "الزعامة الشعبية (عمر مكرم)", "خورشيد باشا", "الوهابيين"], "ans": 1, "exp": "استغل محمد علي الانقسام والتنافس بين القيادات الشعبية حول مكانة عمر مكرم ففتت وحدتهم."}, {"id": 77, "level": "صعب", "lesson": 2, "q": "العلاقة بين «حروب الجزيرة العربية 1811م» و«مذبحة القلعة 1811م» هي علاقة:", "opts": ["تضاد سياسي", "ارتباط وسبب مباشر (ذريعة للتخلص من المماليك)", "نتيجة غير مقصودة", "تشابه عسكري"], "ans": 1, "exp": "خشي محمد علي أن ينتهز المماليك خروج جيشه للحجاز للانقضاض على الحكم، فدعاهم لحفل التوديع وقضى عليهم."}, {"id": 78, "level": "صعب", "lesson": 3, "q": "يمكن وصف علاقة الفلاح المصري بالدولة في عهد محمد علي بأنها علاقة:", "opts": ["ملكية مطلقة للأرض", "حق انتفاع موجه تخضع فيه الزراعة لتخطيط الدولة المركزي", "إقطاع خاص للملتزمين", "حرية كاملة في التسويق"], "ans": 1, "exp": "ألغى محمد علي الالتزام وصارت الدولة تملك الأرض وتعطي الفلاح حق الانتفاع مع تحديد المحاصيل وشرائها."}, {"id": 79, "level": "صعب", "lesson": 3, "q": "الهدف الأسمى الذي ربط بين «تطوير الزراعة والصناعة» و«إرسال البعثات التعليمية» في عهد محمد علي هو:", "opts": ["إرضاء الدول الأوروبية", "بناء قوة عسكرية ذاتية واقتصاد مستقل يخدم التوسع", "منافسة الأزهر الشريف", "نشر الديمقراطية"], "ans": 1, "exp": "كانت القوة العسكرية هي المحور الذي دارت حوله كل مشروعات محمد علي الاقتصادية والتعليمية."}, {"id": 80, "level": "صعب", "lesson": 3, "q": "تتشابه «جمعية الحقانية 1842م» في عهد محمد علي مع «هيئة الرقابة الإدارية» حالياً في:", "opts": ["الفصل في القضايا التجارية", "محاكمة كبار الموظفين ومواجهة الفساد الإداري", "تعيين الوزراء", "إصدار القوانين الدستورية"], "ans": 1, "exp": "اختصت جمعية الحقانية بمحاكمة كبار الموظفين للحد من الفساد الإداري والمالي."}, {"id": 81, "level": "صعب", "lesson": 3, "q": "يدل إشراك محمد علي للأجانب في «مجلس التجارة» على:", "opts": ["خضوعه للنفوذ الأوروبي", "مرونته القانونية لتشجيع التعاملات التجارية الدولية في مصر", "ضعف القضاء المصري", "تطبيق الامتيازات الأجنبية"], "ans": 1, "exp": "أُنشئ مجلس التجارة للفصل في المنازعات التجارية بين الأهالي والأجانب مما تطلب وجود ممثلين أجانب."}, {"id": 82, "level": "صعب", "lesson": 3, "q": "رغم إنشاء محمد علي للعديد من الدواوين والمجالس (كالمشورة والمجلس العالي)، إلا أن نظام حكمه ظل:", "opts": ["برلمانياً دستورياً", "حكماً مطلقاً فردياً يستمد سلطته منه", "جمهورياً فيدرالياً", "خاضعاً للزعامة الشعبية"], "ans": 1, "exp": "كانت جميع المجالس والدواوين استشارية ومقيدة بإرادة محمد علي الشخصية."}, {"id": 83, "level": "صعب", "lesson": 4, "q": "يُعد «التحالف الروسي العثماني 1833م» دليلاً قاطعاً على أن:", "opts": ["روسيا تدعم استقلال مصر", "السياسة الدولية لا تعرف صداقات دائمة بل مصالح متغيرة", "فرنسا تخلت عن مصر عام 1833م", "إنجلترا ضعفت عسكرياً"], "ans": 1, "exp": "رغم العداء التاريخي بين روسيا والدولة العثمانية، تحالفتا ضد محمد علي لحفظ مصالحهما."}, {"id": 84, "level": "صعب", "lesson": 4, "q": "الخطأ الاستراتيجي الذي وقع فيه محمد علي بعد انتصاره في موقعة نزيب 1839م هو:", "opts": ["التنازل عن الأسطول العثماني", "الاعتماد على وعود فرنسا المترددة ومواجهة تحالف أوروبي كامل", "انسحابه من السودان", "إلغاء نظام الاحتكار"], "ans": 1, "exp": "حرضته فرنسا في البداية ثم تخلت عنه أمام التحالف الأوروبي في معاهدة لندن 1840م."}, {"id": 85, "level": "صعب", "lesson": 4, "q": "تتشابه «معاهدة بلطة ليمان 1838م» مع «معاهدة لندن 1840م» في هدفهما المشترك وهو:", "opts": ["تطوير الاقتصاد المصري", "تحجيم قوة محمد علي الاقتصادية والعسكرية لصالح النفوذ الأوروبي", "مساعدة السلطان على استعادة اليونان", "حماية طريق رأس الرجاء الصالح"], "ans": 1, "exp": "بلطة ليمان استهدفت ضرب قوته الاقتصادية (الاحتكار)، ولندن استهدفت ضرب قوته العسكرية والسياسية."}, {"id": 86, "level": "صعب", "lesson": 4, "q": "نجح محمد علي في تحقيق «وحدة وادي النيل» لأول مرة في التاريخ الحديث من خلال:", "opts": ["تعيين حكمدار يجمع بين السلطتين المدنية والعسكرية في السودان", "بناء القناطر الخيرية", "إرسال بعثات تعليمية لأوروبا", "توقيع صلح كوتاهية"], "ans": 0, "exp": "وحّد أجزاء السودان المتفرقة لأول مرة تحت اسم السودان وربط إدارتها بوزارة الداخلية في مصر."}, {"id": 87, "level": "صعب", "lesson": 4, "q": "أثرت «معاهدة لندن 1840م» و«فرمانا 1841م» على البنية الاقتصادية لمصر بشكل مباشر لأنها:", "opts": ["منعت زراعة القطن", "أجبرت مصر على تنفيذ كافة معاهدات السلطان ومنها بلطة ليمان", "صادرت أراضي الفلاحين", "أغلقت ميناء الإسكندرية"], "ans": 1, "exp": "أصبح لزاماً على مصر تطبيق معاهدة بلطة ليمان مما أدى لسقوط نظام الاحتكار ودخول الاستثمار الأجنبي."}, {"id": 88, "level": "صعب", "lesson": 5, "q": "الفئة الاجتماعية التي كانت «المستفيد الأكبر» من سقوط نظام الاحتكار وصدور قانون المقابلة 1871م هي:", "opts": ["صغار الصناع والحرفيين", "كبار وملاك الأراضي الزراعية (الأعيان)", "عمال المصانع الحكومية", "شيوخ الطوائف"], "ans": 1, "exp": "استقرت الملكية الخاصة للأراضي وتعاظم نفوذ الأعيان الاقتصادي والسياسي (وشكلوا مجلس شورى النواب)."}, {"id": 89, "level": "صعب", "lesson": 5, "q": "يُعد «مجلس شورى النواب 1866م» خطوة شكلية نحو الديمقراطية في عهد إسماعيل لأنه:", "opts": ["ضم الأجانب فقط", "كان منحة من الحاكم واقتصر حق الترشح فيه على الأعيان دون المتعلمين", "كان يمتلك سلطة عزل الخديو", "أُنشئ بضغط من فرنسا"], "ans": 1, "exp": "لم يكن نتيجة مطالب جماهيرية، ولم يكن للمتعلمين من غير الأعيان حق العضوية فيه."}, {"id": 90, "level": "صعب", "lesson": 5, "q": "التناقض الواضح في عهد سعيد باشا يظهر بين:", "opts": ["تطويره للتعليم وإغلاقه للمصانع", "اهتمامه بعدالة التجنيد العسكري ومنحه امتيازاً مجحفاً لحفر قناة السويس", "رفضه للاستدانة وحفره للقناة", "توسعه في السودان وانسحابه من الشام"], "ans": 1, "exp": "اتخذ خطوات إيجابية كإلغاء الدخولية وعدالة التجنيد، لكنه ورط مصر في امتياز قناة السويس وبداية الديون."}, {"id": 91, "level": "صعب", "lesson": 5, "q": "أدت «المدارس الأجنبية والتبشيرية» التي انتشرت في عهد عباس وسعيد إلى:", "opts": ["توحيد الثقافة المصرية", "تعميق ازدواجية الفكر والثقافة التي بدأت منذ الحملة الفرنسية", "القضاء على الأمية في القرى", "تقوية اللغة العربية"], "ans": 1, "exp": "ساهمت المدارس الأجنبية في تعميق الفجوة الثقافية وازدواجية الفكر داخل المجتمع المصري."}, {"id": 92, "level": "صعب", "lesson": 5, "q": "العامل المشترك بين «انتعاش الصناعات الحربية في أواخر عهد عباس وأوائل عهد سعيد» هو:", "opts": ["التوسع في السودان", "مشاركة مصر في حرب القرم بناءً على طلب السلطان العثماني", "مواجهة حملة فريزر", "التحالف مع الحبشة"], "ans": 1, "exp": "اشتركت مصر في حرب القرم (1853-1856م) بين الدولة العثمانية وروسيا مما أنعش الصناعات الحربية مؤقتاً."}, {"id": 93, "level": "صعب", "lesson": 6, "q": "الفرق الجوهري بين وسيلة «محمد علي» ووسيلة «إسماعيل» في السعي للاستقلال عن الدولة العثمانية هو:", "opts": ["الأول اعتمد على الدبلوماسية والثاني على الحرب", "الأول اعتمد على القوة العسكرية والثاني اعتمد على المال والفرمانات", "كلاهما اعتمد على التحالف مع إنجلترا", "كلاهما فشل في الحصول على أي امتيازات"], "ans": 1, "exp": "واجه محمد علي السلطان عسكرياً في الشام والأناضول، بينما استخدم إسماعيل الهدايا والقروض لاستصدار الفرمانات."}, {"id": 94, "level": "صعب", "lesson": 6, "q": "استفاد الخديو إسماعيل من «فرمان مايو 1866م» عائلياً وسياسياً لأنه:", "opts": ["ألغى الجزية العثمانية", "حصر وراثة العرش في أكبر أبنائه بدلاً من أكبر أبناء أسرة محمد علي", "منحه حق التمثيل الدبلوماسي", "سمح له بصناعة المدرعات"], "ans": 1, "exp": "غيّر نظام الوراثة ليصبح في خط أبنائه المباشر بدلاً من أرشد أفراد الأسرة العلوية."}, {"id": 95, "level": "صعب", "lesson": 6, "q": "يُعد عام «1875م» عاماً فارقاً وحاسماً في تاريخ مصر الحديث في عهد إسماعيل لأنه شهد:", "opts": ["افتتاح قناة السويس وصدور الفرمان الشامل", "هزيمة الجيش المصري في الحبشة وبداية التدخل الأجنبي الفعلي بحجة الديون", "عزل إسماعيل وتولية توفيق", "إنشاء مجلس شورى النواب"], "ans": 1, "exp": "في 1875م تزامنت هزيمة الحبشة مع وصول بعثة كيف البريطانية كبداية للتدخل الأجنبي السافر."}, {"id": 96, "level": "صعب", "lesson": 6, "q": "تتشابه سياسة «محمد علي في السودان» مع سياسة «إسماعيل في القرن الإفريقي» في:", "opts": ["الهزيمة أمام الحبشة", "الاهتمام بالتنمية الزراعية والعمرانية وتحقيق الاستقرار الاجتماعي", "الاعتماد على القروض الأوروبية", "الحصول على إذن إنجلترا قبل التوسع"], "ans": 1, "exp": "كلاهما أدخل محاصيل جديدة وبنى مدناً ومرافق وحقق نهضة حضارية في المناطق التي وصلها."}, {"id": 97, "level": "صعب", "lesson": 6, "q": "رغم حصول إسماعيل على «الفرمان الشامل 1873م»، إلا أن مصر لم تصبح دولة مستقلة تماماً بسبب:", "opts": ["استمرار تبعيتها القانونية والدبلوماسية والعسكرية (المدرعات والجزية) للسلطان", "رفض فرنسا للفرمان", "وجود قوات بريطانية في القاهرة", "إلغاء لقب خديو"], "ans": 0, "exp": "بقيت أربعة قيود سيادية هي: التمثيل الدبلوماسي، المعاهدات السياسية، صناعة المدرعات، ودفع الجزية."}, {"id": 98, "level": "صعب", "lesson": 6, "q": "يرجع السبب الحقيقي وراء ضغط إنجلترا وفرنسا على السلطان العثماني لعزل إسماعيل عام 1879م إلى:", "opts": ["إغلاقه للمدارس الأجنبية", "موقفه الوطني في أواخر عهده وخطورة طموحاته التوسعية والاستقلالية على مصالحهما", "رفضه حفر قناة السويس", "تحالفه مع روسيا"], "ans": 1, "exp": "خافت الدولتان من استقلالية إسماعيل وتوسعاته الإفريقية ومقاومته للتدخل الأجنبي فاستغلتا الديون لعزله."}, {"id": 99, "level": "صعب", "lesson": 3, "q": "أثبتت تجربة «النهضة في عهد محمد علي» و«النهضة في عهد إسماعيل» درساً تاريخياً مشتركاً وهو:", "opts": ["أن القروض الأجنبية هي أفضل وسيلة للتنمية", "أن الاستقلال الاقتصادي هو الضمان الحقيقي للاستقلال السياسي", "أن التوسع العسكري يغني عن التعليم", "أن الدول الأوروبية تدعم نهضة مصر دائماً"], "ans": 1, "exp": "حافظ محمد علي على استقلاله بالاعتماد على الذات (بدون ديون)، بينما أدت ديون إسماعيل لفقدان الاستقلال."}, {"id": 100, "level": "صعب", "lesson": 6, "q": "الرابط التاريخي المباشر بين نهاية «الفصل الثاني (عزل إسماعيل 1879م)» وبداية «الفصل الثالث» هو:", "opts": ["بداية حكم محمد علي", "تفاقم الأزمة المالية والتدخل الأجنبي الذي مهد لاندلاع الثورة العرابية", "حفر قناة السويس", "صدور فرمان 1841م"], "ans": 1, "exp": "أورث عهد إسماعيل البلاد أزمة ديون وتدخلاً أجنبياً سافراً قاد مباشرة إلى أحداث الثورة العرابية في الفصل الثالث."}];
+
+    const CHEERS_OK = [
+      "الله ينور عليك! إجابة نموذجية 👏",
+      "عاش يا بطل! دماغك شغالة صح 🔥",
+      "ممتاز! كده إنت ماشي على طريق الـ 60 من 60 👑",
+      "برافو عليك! تركيزك عالي جداً ✨",
+      "يا سلام على الجمال! إجابة في الجون 🎯"
+    ];
+    const CHEERS_BAD = [
+      "ولا يهمك خالص! الغلطة دلوقتي بتحميك منها في الامتحان 💪",
+      "بسيطة يا بطل، حفظنا السؤال في الخزنة عشان نراجعه ونتقنه 🔐",
+      "اقرأ التفسير كويس وهتلاقيها ثبتت في دماغك فوراً 📖",
+      "كل الأبطال بيغلطوا وهما بيتدربوا.. كمل يا نجم ⭐"
+    ];
+
+    const STORAGE_KEY = "history_academy_ch2_v2";
+    let state = loadState();
+    let db = null;
+    let firebaseReady = false;
+    let unsubscribeTeacher = null;
+    let allStudentsData = [];
+
+    function defaultState() {
+      return {
+        studentId: "stu_" + Math.random().toString(36).slice(2, 10),
+        studentName: "",
+        studentGroup: "",
+        currentIndex: 0,
+        answers: {},      // qId -> { selected, correct }
+        skipped: [],       // qIds
+        vault: [],         // qIds
+        completedLessons: [],
+        streak: 0,
+        theme: "dark"
+      };
     }
 
-    return `
-      <div class="q" id="q-${t.id}-${i}" data-attempts="3">
-        <div class="qbadge">${q.label}</div>
-        <div class="qfr">${i+1}. ${q.qFr}</div>
-        <div class="qar">${q.qAr}</div>
-        ${content}
-      </div>`;
-  }).join('');
-
-  app.innerHTML = `
-  <div class="page">
-    <div class="topbar"><button class="back" onclick="home()">→ رجوع</button></div>
-    <div class="topic-title" style="background:${t.color}">
-      <span class="scene">${t.scene}</span>
-      <h2>${t.ar}</h2>
-      <div class="fr">${t.fr}</div>
-    </div>
-    <div class="intro">
-      <div class="frline">${t.introFr}</div>
-      <div class="arline">${t.introAr}</div>
-    </div>
-    <div class="quizbox">
-      <h3>🎯 50 سؤال — Quiz</h3>
-      ${quiz}
-      <div id="examResult"></div>
-    </div>
-  </div>`;
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-const answered = {};
-
-function handleSuccess(topicId, qi, qDiv, whyDiv, q){
-  qDiv.classList.add('done');
-  whyDiv.className = 'why success';
-  whyDiv.style.display = 'block';
-  whyDiv.innerHTML = `✅ <b>صح يا هيفن!</b><br><span class="wfr">${q.whyFr}</span><span class="war">${q.whyAr}</span>`;
-  state.stars++; save(); confetti(); checkTopicComplete(topicId);
-}
-
-function handleFail(topicId, qi, qDiv, whyDiv, q, attempts){
-  if(attempts > 0){
-    whyDiv.className = 'why error';
-    whyDiv.style.display = 'block';
-    whyDiv.innerHTML = `❌ <b>خطأ!</b> جربي تاني. فاضلك <b>${attempts}</b> محاولات.`;
-  } else {
-    qDiv.classList.add('done');
-    whyDiv.className = 'why error';
-    whyDiv.style.display = 'block';
-    let correctAns = q.type === 'input' ? q.answer[0] : `${q.o[q.a].fr} — ${q.o[q.a].ar}`;
-    whyDiv.innerHTML = `❌ <b>خطأ! خلصت الـ 3 محاولات.</b><br>الإجابة الصح: <b>${correctAns}</b><br><span class="wfr">${q.whyFr}</span><span class="war">${q.whyAr}</span>`;
-    if(q.type === 'mcq'){
-      qDiv.querySelectorAll('.opt').forEach((b,j)=>{ b.disabled = true; if(j === q.a) b.classList.add('right'); });
-    } else {
-      const inp = qDiv.querySelector('.text-input'); inp.disabled = true; inp.classList.add('right'); inp.value = q.answer[0];
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (e) {
+        return defaultState();
+      }
     }
-    checkTopicComplete(topicId);
-  }
-}
 
-function answerMCQ(topicId, qi, choice){
-  const qDiv = document.getElementById('q-' + topicId + '-' + qi);
-  if(qDiv.classList.contains('done')) return;
-  const q = TOPICS.find(x=>x.id===topicId).quiz[qi];
-  const whyDiv = qDiv.querySelector('.why');
-  let attempts = parseInt(qDiv.dataset.attempts);
-
-  if(choice === q.a){
-    qDiv.querySelectorAll('.opt').forEach(b=>b.disabled=true);
-    qDiv.querySelectorAll('.opt')[choice].classList.add('right');
-    handleSuccess(topicId, qi, qDiv, whyDiv, q);
-  } else {
-    attempts--; qDiv.dataset.attempts = attempts;
-    qDiv.querySelectorAll('.opt')[choice].classList.add('wrong');
-    qDiv.querySelectorAll('.opt')[choice].disabled = true;
-    handleFail(topicId, qi, qDiv, whyDiv, q, attempts);
-  }
-}
-
-function answerInput(topicId, qi){
-  const qDiv = document.getElementById('q-' + topicId + '-' + qi);
-  if(qDiv.classList.contains('done')) return;
-  const q = TOPICS.find(x=>x.id===topicId).quiz[qi];
-  const whyDiv = qDiv.querySelector('.why');
-  const input = qDiv.querySelector('.text-input');
-  let attempts = parseInt(qDiv.dataset.attempts);
-  const val = input.value.trim();
-  
-  if(!val){ whyDiv.className = 'why warning'; whyDiv.style.display = 'block'; whyDiv.innerHTML = '⚠️ اكتبي إجابة الأول!'; return; }
-  const normalizedVal = normalize(val);
-  const isCorrect = q.answer.some(ans => normalize(ans) === normalizedVal);
-
-  if(isCorrect){
-    input.disabled = true; input.classList.add('right');
-    handleSuccess(topicId, qi, qDiv, whyDiv, q);
-  } else {
-    attempts--; qDiv.dataset.attempts = attempts;
-    input.classList.add('wrong'); input.value = ''; // clear wrong input
-    handleFail(topicId, qi, qDiv, whyDiv, q, attempts);
-  }
-}
-
-function checkTopicComplete(topicId){
-  const topic = TOPICS.find(t=>t.id===topicId);
-  const allDone = topic.quiz.every((_, i) => document.getElementById('q-' + topicId + '-' + i).classList.contains('done'));
-  if(allDone){
-    state.done[topicId] = true; save();
-    const res = document.getElementById('examResult');
-    if(res){
-      res.innerHTML = `<div class="intro" style="margin-top:16px;text-align:center;border-right-color:#4ade80">
-          <div style="font-size:36px">🏆</div>
-          <b style="font-size:19px">أحسنتِ يا هيفن! خلصتي الـ 50 سؤال!</b>
-          <div class="arline" style="border:none;padding:0;margin-top:4px">انتي بطلة! كملي الفصل اللي بعده!</div>
-        </div>`;
-      res.scrollIntoView({behavior:'smooth',block:'center'}); confetti();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStatsUI();
+      syncToFirebase();
     }
-  }
-}
 
-home();
-</script>
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    // =========================================================
+    // 2. تهيئة Firebase والمزامنة اللحظية
+    // =========================================================
+    async function initFirebase() {
+      if (!USER_FIREBASE_CONFIG.apiKey || !USER_FIREBASE_CONFIG.projectId) {
+        document.getElementById("syncStatusPill").textContent = "☁️ وضع محلي (أضف Firebase)";
+        return;
+      }
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(USER_FIREBASE_CONFIG);
+        await firebase.auth().signInAnonymously();
+        db = firebase.firestore();
+        firebaseReady = true;
+        document.getElementById("syncStatusPill").textContent = "🟢 متصل بالسحابة";
+        syncToFirebase();
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        document.getElementById("syncStatusPill").textContent = "⚠️ تعذر الاتصال";
+      }
+    }
+
+    function computeMetrics(st) {
+      const ansKeys = Object.keys(st.answers || {});
+      const solved = ansKeys.length;
+      const correct = ansKeys.filter(k => st.answers[k].correct).length;
+      const accuracy = solved ? Math.round((correct / solved) * 100) : 0;
+      return { solved, correct, accuracy };
+    }
+
+    function syncToFirebase() {
+      if (!firebaseReady || !db || !state.studentName) return;
+      const m = computeMetrics(state);
+      db.collection("students_ch2").doc(state.studentId).set({
+        studentId: state.studentId,
+        studentName: state.studentName,
+        studentGroup: state.studentGroup || "عام",
+        solved: m.solved,
+        correct: m.correct,
+        accuracy: m.accuracy,
+        completedLessons: state.completedLessons,
+        vault: state.vault,
+        updatedAt: Date.now()
+      }, { merge: true }).catch(console.error);
+    }
+
+    // =========================================================
+    // 3. واجهة الدروس
+    // =========================================================
+    function renderLessons() {
+      const wrap = document.getElementById("tab-lessons");
+      wrap.innerHTML = LESSONS.map(l => {
+        const done = state.completedLessons.includes(l.id);
+        return `
+          <article class="lesson-card">
+            <div class="lesson-head">
+              <div>
+                <h2>${l.title}</h2>
+                <span class="badge">${l.period}</span>
+              </div>
+              <button class="btn ${done ? 'btn-success' : 'btn-primary'}" onclick="toggleLessonDone(${l.id})">
+                ${done ? '✅ تمت المذاكرة' : '📌 تحديد كمذاكر'}
+              </button>
+            </div>
+            <p style="margin-bottom:10px;color:var(--muted);">${l.summary}</p>
+            <ul class="lesson-points">
+              ${l.points.map(p => `<li>${p}</li>`).join("")}
+            </ul>
+            <div class="exam-keys">
+              <h4>🔑 مفاتيح الحل في الامتحان:</h4>
+              <ul>${l.exam_keys.map(k => `<li>${k}</li>`).join("")}</ul>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleLessonDone(id) {
+      const idx = state.completedLessons.indexOf(id);
+      if (idx >= 0) state.completedLessons.splice(idx, 1);
+      else {
+        state.completedLessons.push(id);
+        showToast("عاش! أتممت مذاكرة الدرس بنجاح 🎉");
+      }
+      saveState();
+      renderLessons();
+    }
+
+    // =========================================================
+    // 4. بنك الأسئلة (100 سؤال)
+    // =========================================================
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      document.getElementById("qNumberBadge").textContent = `سؤال ${state.currentIndex + 1} من ${QUESTIONS.length}`;
+      document.getElementById("qLevelBadge").textContent = `المستوى: ${q.level}`;
+      document.getElementById("qLessonBadge").textContent = `الدرس ${q.lesson}`;
+      document.getElementById("streakBadge").textContent = `🔥 سلسلة: ${state.streak}`;
+      document.getElementById("qText").textContent = q.q;
+
+      const prevAns = state.answers[q.id];
+      const optsWrap = document.getElementById("qOptions");
+      const letters = ["أ", "ب", "ج", "د"];
+      optsWrap.innerHTML = q.opts.map((opt, idx) => {
+        let cls = "opt-btn";
+        if (prevAns) {
+          if (idx === q.ans) cls += " correct";
+          else if (idx === prevAns.selected && !prevAns.correct) cls += " wrong";
+        }
+        return `<button class="${cls}" ${prevAns ? "disabled" : ""} onclick="selectAnswer(${idx})">
+          <span class="badge">${letters[idx]}</span><span>${opt}</span>
+        </button>`;
+      }).join("");
+
+      const fb = document.getElementById("feedbackBox");
+      if (prevAns) {
+        fb.classList.add("show");
+        document.getElementById("cheerMsg").textContent = prevAns.correct
+          ? CHEERS_OK[q.id % CHEERS_OK.length]
+          : CHEERS_BAD[q.id % CHEERS_BAD.length];
+        document.getElementById("expText").textContent = "💡 التفسير: " + q.exp;
+      } else {
+        fb.classList.remove("show");
+      }
+      renderMap();
+    }
+
+    function selectAnswer(idx) {
+      const q = QUESTIONS[state.currentIndex];
+      const isCorrect = idx === q.ans;
+      state.answers[q.id] = { selected: idx, correct: isCorrect };
+      state.skipped = state.skipped.filter(id => id !== q.id);
+
+      if (isCorrect) {
+        state.streak++;
+        state.vault = state.vault.filter(id => id !== q.id);
+        if (state.streak > 0 && state.streak % 5 === 0) {
+          showToast(`🔥 مذهل! ${state.streak} إجابات صحيحة متتالية!`);
+        }
+      } else {
+        state.streak = 0;
+        if (!state.vault.includes(q.id)) state.vault.push(q.id);
+      }
+      saveState();
+      renderQuestion();
+      renderVault();
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        saveState();
+        renderQuestion();
+      } else {
+        showToast("وصلت لآخر سؤال في البنك! 👏");
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderQuestion();
+      }
+    }
+
+    function skipQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      if (!state.answers[q.id]) {
+        if (!state.skipped.includes(q.id)) state.skipped.push(q.id);
+        if (!state.vault.includes(q.id)) state.vault.push(q.id);
+        showToast("تم تخطي السؤال وحفظه في الخزنة 🔐");
+      }
+      nextQuestion();
+      renderVault();
+    }
+
+    function toggleMap() {
+      const m = document.getElementById("qMap");
+      m.style.display = m.style.display === "none" ? "grid" : "none";
+    }
+
+    function renderMap() {
+      const m = document.getElementById("qMap");
+      m.innerHTML = QUESTIONS.map((q, i) => {
+        let cls = "q-dot";
+        if (i === state.currentIndex) cls += " current";
+        const a = state.answers[q.id];
+        if (a) cls += a.correct ? " ok" : " bad";
+        else if (state.skipped.includes(q.id)) cls += " skip";
+        return `<button class="${cls}" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    function jumpTo(i) {
+      state.currentIndex = i;
+      saveState();
+      renderQuestion();
+    }
+
+    // =========================================================
+    // 5. خزنة الأسئلة الصعبة
+    // =========================================================
+    function renderVault() {
+      const box = document.getElementById("vaultContainer");
+      if (!state.vault.length) {
+        box.innerHTML = `<p style="padding:20px;text-align:center;color:var(--muted);">🎉 الخزنة فارغة حالياً! ممتاز جداً.</p>`;
+        return;
+      }
+      box.innerHTML = state.vault.map(id => {
+        const q = QUESTIONS.find(x => x.id === id);
+        if (!q) return "";
+        return `
+          <div class="vault-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <span class="badge">سؤال #${q.id} — ${q.level}</span>
+              <button class="pill-btn" onclick="removeFromVault(${q.id})">✅ أتقنته</button>
+            </div>
+            <p style="font-weight:700;margin-bottom:6px;">${q.q}</p>
+            <p style="color:var(--success);font-size:0.9rem;">الإجابة الصحيحة: ${q.opts[q.ans]}</p>
+            <p style="color:var(--muted);font-size:0.86rem;">💡 ${q.exp}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function removeFromVault(id) {
+      state.vault = state.vault.filter(x => x !== id);
+      saveState();
+      renderVault();
+      showToast("تم فتح القفل وإزالة السؤال من الخزنة! 🔓");
+    }
+
+    function startVaultChallenge() {
+      if (!state.vault.length) return showToast("الخزنة فارغة حالياً!");
+      const qId = state.vault[0];
+      const q = QUESTIONS.find(x => x.id === qId);
+      const box = document.getElementById("vaultContainer");
+      box.innerHTML = `
+        <div class="vault-item" style="border-color:var(--gold);">
+          <span class="badge" style="margin-bottom:8px;display:inline-block;">⚔️ تحدي الخزنة (متبقي ${state.vault.length})</span>
+          <p class="q-text" style="font-size:1.05rem;">${q.q}</p>
+          <div class="options">
+            ${q.opts.map((o, idx) => `<button class="opt-btn" onclick="answerVault(${q.id}, ${idx})">${o}</button>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerVault(qId, idx) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (idx === q.ans) {
+        state.vault = state.vault.filter(x => x !== qId);
+        state.answers[qId] = { selected: idx, correct: true };
+        saveState();
+        showToast("بطل! أتقنت السؤال وخرج من الخزنة 🔓");
+        if (state.vault.length) startVaultChallenge();
+        else renderVault();
+      } else {
+        showToast("حاول تاني! التفسير: " + q.exp);
+      }
+    }
+
+    // =========================================================
+    // 6. الإحصائيات والسمات والتبويبات
+    // =========================================================
+    function updateStatsUI() {
+      const m = computeMetrics(state);
+      document.getElementById("statSolved").textContent = `${m.solved} / ${QUESTIONS.length}`;
+      document.getElementById("progressBar").style.width = `${(m.solved / QUESTIONS.length) * 100}%`;
+      document.getElementById("statAccuracy").textContent = `${m.accuracy}%`;
+      document.getElementById("statLessons").textContent = `${state.completedLessons.length} / ${LESSONS.length}`;
+      document.getElementById("statVault").textContent = state.vault.length;
+      document.getElementById("vaultCountTab").textContent = state.vault.length;
+      document.getElementById("studentBadgeBtn").textContent = state.studentName
+        ? `👤 ${state.studentName}`
+        : "👤 تسجيل الطالب";
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️ الوضع الورقي" : "🌙 الوضع الليلي";
+    }
+
+    function resetProgress() {
+      if (!confirm("هل تريد مسح التقدم المحلي والبدء من جديد؟")) return;
+      const keepName = state.studentName;
+      const keepGroup = state.studentGroup;
+      state = defaultState();
+      state.studentName = keepName;
+      state.studentGroup = keepGroup;
+      saveState();
+      renderLessons();
+      renderQuestion();
+      renderVault();
+      showToast("تمت إعادة التعيين بنجاح.");
+    }
+
+    // =========================================================
+    // 7. بوابة الطالب وبوابة المدرس
+    // =========================================================
+    function openStudentModal() {
+      document.getElementById("studentNameInput").value = state.studentName;
+      document.getElementById("studentGroupInput").value = state.studentGroup;
+      document.getElementById("studentModal").classList.add("open");
+    }
+
+    function saveStudentProfile() {
+      const name = document.getElementById("studentNameInput").value.trim();
+      if (!name) return showToast("من فضلك اكتب اسمك أولاً");
+      state.studentName = name;
+      state.studentGroup = document.getElementById("studentGroupInput").value.trim();
+      saveState();
+      closeModal("studentModal");
+      showToast(`أهلاً بك يا ${name}! 🌟`);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      if (id === "teacherDashModal" && unsubscribeTeacher) {
+        unsubscribeTeacher();
+        unsubscribeTeacher = null;
+      }
+    }
+
+    function openTeacherLogin() {
+      document.getElementById("teacherPinInput").value = "";
+      document.getElementById("teacherPinModal").classList.add("open");
+    }
+
+    function verifyTeacherPin() {
+      const pin = document.getElementById("teacherPinInput").value.trim();
+      if (pin !== TEACHER_PIN) return showToast("الرمز السري غير صحيح ❌");
+      closeModal("teacherPinModal");
+      openTeacherDashboard();
+    }
+
+    function openTeacherDashboard() {
+      document.getElementById("teacherDashModal").classList.add("open");
+      if (firebaseReady && db) {
+        document.getElementById("teacherSyncNote").textContent = "🟢 متصل بـ Firebase — التحديث لحظي تلقائي.";
+        unsubscribeTeacher = db.collection("students_ch2").onSnapshot(snap => {
+          allStudentsData = snap.docs.map(d => d.data());
+          renderTeacherDashboard();
+        });
+      } else {
+        document.getElementById("teacherSyncNote").textContent = "⚠️ وضع المعاينة المحلي (لعرض كل الطلاب عن بُعد، أضف بيانات Firebase في الكود).";
+        const m = computeMetrics(state);
+        allStudentsData = state.studentName ? [{
+          studentId: state.studentId,
+          studentName: state.studentName,
+          studentGroup: state.studentGroup || "محلي",
+          solved: m.solved,
+          correct: m.correct,
+          accuracy: m.accuracy,
+          completedLessons: state.completedLessons,
+          vault: state.vault,
+          updatedAt: Date.now()
+        }] : [];
+        renderTeacherDashboard();
+      }
+    }
+
+    function renderTeacherDashboard() {
+      const total = allStudentsData.length;
+      const avgAcc = total ? Math.round(allStudentsData.reduce((s, x) => s + (x.accuracy || 0), 0) / total) : 0;
+      const avgSolved = total ? Math.round(allStudentsData.reduce((s, x) => s + (x.solved || 0), 0) / total) : 0;
+
+      // أصعب الأسئلة
+      const freq = {};
+      allStudentsData.forEach(s => (s.vault || []).forEach(qId => freq[qId] = (freq[qId] || 0) + 1));
+      const hardest = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+      document.getElementById("teacherKpis").innerHTML = `
+        <div class="stat-card"><span class="stat-label">إجمالي الطلاب</span><span class="stat-val">${total}</span></div>
+        <div class="stat-card"><span class="stat-label">متوسط الدقة</span><span class="stat-val">${avgAcc}%</span></div>
+        <div class="stat-card"><span class="stat-label">متوسط الأسئلة المحلولة</span><span class="stat-val">${avgSolved} / 100</span></div>
+        <div class="stat-card"><span class="stat-label">أصعب سؤال</span><span class="stat-val">${hardest.length ? "#" + hardest[0][0] : "—"}</span></div>
+      `;
+
+      document.getElementById("hardestQuestionsBox").innerHTML = hardest.length
+        ? hardest.map(([qId, count]) => {
+            const q = QUESTIONS.find(x => x.id == qId);
+            return `<div class="vault-item" style="padding:10px 14px;"><strong>سؤال #${qId}</strong> (في خزنة ${count} طالب): ${q ? q.q : ""}</div>`;
+          }).join("")
+        : `<p style="color:var(--muted);font-size:0.88rem;">لا توجد بيانات كافية بعد.</p>`;
+
+      renderTeacherTable();
+    }
+
+    function renderTeacherTable() {
+      const q = document.getElementById("teacherSearch").value.trim().toLowerCase();
+      const sort = document.getElementById("teacherSort").value;
+      let list = allStudentsData.filter(s =>
+        (s.studentName || "").toLowerCase().includes(q) || (s.studentGroup || "").toLowerCase().includes(q)
+      );
+      if (sort === "accuracy") list.sort((a, b) => (b.accuracy || 0) - (a.accuracy || 0));
+      else if (sort === "solved") list.sort((a, b) => (b.solved || 0) - (a.solved || 0));
+      else list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+      const body = document.getElementById("teacherTableBody");
+      if (!list.length) {
+        body.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);">لا يوجد طلاب مسجلون بعد.</td></tr>`;
+        return;
+      }
+      body.innerHTML = list.map((s, idx) => `
+        <tr>
+          <td><strong>${s.studentName}</strong></td>
+          <td>${s.studentGroup || "عام"}</td>
+          <td>${s.solved || 0} / 100</td>
+          <td style="color:var(--gold-bright);font-weight:700;">${s.accuracy || 0}%</td>
+          <td>${(s.completedLessons || []).length} / 6</td>
+          <td>${(s.vault || []).length}</td>
+          <td>${s.updatedAt ? new Date(s.updatedAt).toLocaleString("ar-EG") : "—"}</td>
+          <td><button class="pill-btn" onclick="showStudentDetail(${idx})">عرض</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function showStudentDetail(idx) {
+      const s = allStudentsData[idx];
+      if (!s) return;
+      const box = document.getElementById("studentDetailBox");
+      box.style.display = "block";
+      box.innerHTML = `
+        <h4 style="color:var(--gold-bright);margin-bottom:6px;">تفاصيل الطالب: ${s.studentName} (${s.studentGroup || "عام"})</h4>
+        <p>الدروس المنتهية: ${(s.completedLessons || []).length ? s.completedLessons.map(id => "الدرس " + id).join("، ") : "لا يوجد"}</p>
+        <p>الأسئلة الموجودة في الخزنة: ${(s.vault || []).length ? s.vault.map(id => "#" + id).join("، ") : "لا يوجد"}</p>
+      `;
+    }
+
+    function exportCSV() {
+      if (!allStudentsData.length) return showToast("لا توجد بيانات للتصدير");
+      const headers = ["الاسم", "المجموعة", "الأسئلة المحلولة", "الصحيحة", "نسبة الدقة %", "الدروس المنتهية", "أسئلة الخزنة"];
+      const rows = allStudentsData.map(s => [
+        s.studentName, s.studentGroup || "عام", s.solved || 0, s.correct || 0,
+        s.accuracy || 0, (s.completedLessons || []).length, (s.vault || []).length
+      ]);
+      const csv = "\uFEFF" + [headers, ...rows].map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "تقرير_طلاب_التاريخ.csv"; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================
+    // 8. موسيقى التركيز الهادئة (Web Audio API)
+    // =========================================================
+    let audioCtx = null, masterGain = null, musicPlaying = false, musicTimer = null;
+
+    function toggleMusic() {
+      if (musicPlaying) stopMusic();
+      else startMusic();
+    }
+
+    function startMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById("musicVol").value) * 0.18;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      musicPlaying = true;
+      document.getElementById("musicToggleBtn").textContent = "⏸️ إيقاف";
+      playAmbientLoop();
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      clearTimeout(musicTimer);
+      document.getElementById("musicToggleBtn").textContent = "▶️ تشغيل";
+    }
+
+    function setMusicVolume(v) {
+      if (masterGain) masterGain.gain.value = parseFloat(v) * 0.18;
+    }
+
+    function changeMusicMode() {
+      if (musicPlaying) { stopMusic(); startMusic(); }
+    }
+
+    function playAmbientLoop() {
+      if (!musicPlaying || !audioCtx) return;
+      const mode = document.getElementById("musicMode").value;
+      const chords = mode === "piano"
+        ? [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]]
+        : [[220.00, 277.18, 329.63], [196.00, 246.94, 293.66], [174.61, 220.00, 261.63], [164.81, 196.00, 246.94]];
+      const chord = chords[Math.floor(Math.random() * chords.length)];
+      const now = audioCtx.currentTime;
+      chord.forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = mode === "strings" ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.35, now + 1.2);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+        osc.connect(g); g.connect(masterGain);
+        osc.start(now); osc.stop(now + 4.4);
+      });
+      musicTimer = setTimeout(playAmbientLoop, 3800);
+    }
+
+    // =========================================================
+    // 9. التشغيل الأولي
+    // =========================================================
+    applyTheme();
+    renderLessons();
+    renderQuestion();
+    renderVault();
+    updateStatsUI();
+    initFirebase();
+
+    if (window.location.hash === "#teacher") {
+      openTeacherLogin();
+    } else if (!state.studentName) {
+      setTimeout(openStudentModal, 500);
+    }
+  </script>
 </body>
 </html>
